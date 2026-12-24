@@ -14,6 +14,9 @@ concurrency:
 
 env:
   NODE_VERSION: '22'
+  # 빌드는 반드시 한국 시각으로. UTC 면 '야간 무료' 페이지가 빠져 깨진 링크가 생긴다.
+  # E2E 도 webServer 가 build:only 를 돌리므로 워크플로우 전체에 건다.
+  TZ: Asia/Seoul
   # 광고 스크립트와 원격 API 는 CI 에서 항상 꺼 둔다 — 외부 상태에 테스트가 흔들리면 안 된다.
   VITE_ADS_ENABLED: 'false'
   VITE_PARKING_API_PROXY: ''
