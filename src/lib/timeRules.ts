@@ -270,6 +270,93 @@ function splitItems(text: string): Array<{ start: number; end: number }> {
   return out
 }
 
+/* 특정 사람·차량에게만 주는 감면의 대상. */
+const DISCOUNT_TARGET =
+  /유공|보훈|장애|경차|경형|저공해|친환경|전기\s*(?:자동)?차|다자녀|다둥이|임산부|고엽제|성실\s*납세|모범|표지|자원\s*봉사|의상자|헌혈|기증|경로|노인|\d+\s*세|수급|화물|상인|직원|주민|병역\s*명문|희생자|유족|긴급|관용/
+
+/** "2시간 무료", "1시간30분 면제", "2시간이내 무료주차" */
+const FREE_TIME = /(?:\d+\s*시간\s*)?\d+\s*(?:분|시간)\s*(?:까지|이내|동안)?\s*(?:무료|면제)/g
+
+/** 누구나 받는 혜택임을 알리는 말. */
+const FOR_EVERYONE = /최초|처음|기본|누구나|모든|일반/
+
+const DISCOUNT_WORD = /할인|감면|경감|반값|\d\s*(?:%|퍼센트|프로)/
+
+/**
+ * "2시간 무료(장애인+국가유공자)", "4시간면제후 50% 감면(국가유공자…)" 처럼 뒤 괄호가 대상을
+ * 밝히는지 본다. 맞으면 괄호 끝까지의 길이를 준다.
+ *
+ * "30분 무료(장애인 50% 감면)" 처럼 괄호 안에 제 혜택이 따로 있으면 대상 표기가 아니다.
+ */
+function targetParenLength(rest: string): number {
+  const head = /^\s*(?:주차)?\s*(?:후)?(?:[^+,;/()]{0,20}?(?:감면|할인|경감))?\s*\(/.exec(rest)
+  if (!head) return 0
+  let depth = 1
+  let i = head[0].length
+  for (; i < rest.length && depth > 0; i++) {
+    if (rest[i] === '(') depth++
+    else if (rest[i] === ')') depth--
+  }
+  const inside = rest.slice(head[0].length, i)
+  return DISCOUNT_TARGET.test(inside) && !/할인|감면|경감|무료|면제|반값|%|퍼센트|프로/.test(inside) ? i : 0
+}
+
+/** 마지막으로 열린 채 남은 괄호의 다음 위치. 없으면 0. */
+function openParenEnd(text: string): number {
+  const open: number[] = []
+  for (let i = 0; i < text.length; i++) {
+    if (text[i] === '(') open.push(i + 1)
+    else if (text[i] === ')') open.pop()
+  }
+  return open.pop() ?? 0
+}
+
+/**
+ * 특정 대상에게만 주는 'N시간 면제/무료' 구간을 찾는다.
+ *
+ * "국가보훈대상자 3시간 면제" 를 '최초 3시간 무료'로 읽어 누구에게나 0원이라고 안내했다.
+ * 누구 몫인지 애매하면("경차+장애인차량할인+2시간이내 무료주차") 무료로 보지 않는다.
+ */
+function targetedTimeSpans(text: string): Array<{ start: number; end: number }> {
+  const out: Array<{ start: number; end: number }> = []
+  let previous: { text: string; end: number } | null = null
+
+  for (const { start, end } of splitItems(text)) {
+    const item = text.slice(start, end)
+    const listedAfterTarget =
+      previous !== null && text[previous.end] === '+' && DISCOUNT_TARGET.test(previous.text)
+    let from = 0
+    let targetedBefore = false
+
+    for (const m of item.matchAll(FREE_TIME)) {
+      const at = m.index ?? 0
+      const matchEnd = at + m[0].length
+      const lead = item.slice(from, at)
+      const paren0 = openParenEnd(lead)
+      // ")/ " 로 이어 적은 앞 항목은 조건 문구에 넣지 않는다.
+      const prefix = lead.slice(paren0).split(/\/\s/).pop() ?? ''
+      // "국가유공자(2시간 면제+50% 할인)" — 괄호 앞의 말이 대상이다.
+      const owner = paren0 > 0 ? (/[^\s(+,]*\s*\($/.exec(lead.slice(0, paren0))?.[0] ?? '') : ''
+      const prefixStart = at - prefix.length
+
+      // "장애인 50% 감면 최초 30분 무료" 의 대상은 앞의 감면 몫이다.
+      const spent = DISCOUNT_WORD.test(prefix) && /(?:최초|처음)\s*$/.test(prefix)
+      const paren = targetParenLength(item.slice(matchEnd))
+      const inherited: boolean = targetedBefore || listedAfterTarget || DISCOUNT_TARGET.test(owner)
+      const targeted: boolean =
+        paren > 0 || (!spent && (DISCOUNT_TARGET.test(prefix) || (inherited && !FOR_EVERYONE.test(prefix))))
+
+      // 대상이 괄호 앞에 있으면 괄호를 닫는 데까지가 그 대상의 몫이다.
+      const tail = paren || (owner ? (/^[^()]*\)/.exec(item.slice(matchEnd))?.[0].length ?? 0) : 0)
+      if (targeted) out.push({ start: start + prefixStart - owner.length, end: start + matchEnd + tail })
+      targetedBefore = targeted
+      from = matchEnd + tail
+    }
+    previous = { text: item, end }
+  }
+  return out
+}
+
 /** 상세 화면이 조건을 그대로 보여 주므로 넉넉히 남긴다. */
 function conditionLabel(piece: string): string {
   return piece.trim().replace(/^[-*·■※]+/, '').trim().slice(0, 140)
@@ -366,6 +453,14 @@ export function extractFreeRules(p: Parking): FreeRule[] {
       pending = null
       rules.push({ kind: 'targeted', target: '이용', label: conditionLabel(piece) })
       text = mask(text, from, piece.length)
+    }
+  }
+
+  // 0-2) 유공자·장애인 등 대상에게만 주는 'N시간 면제'. 무료 주차장은 건드리지 않는다.
+  if (p.chargeType !== '무료') {
+    for (const { start, end } of targetedTimeSpans(text)) {
+      rules.push({ kind: 'targeted', target: '대상', label: conditionLabel(text.slice(start, end)) })
+      text = mask(text, start, end - start)
     }
   }
 

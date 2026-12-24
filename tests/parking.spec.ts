@@ -2336,3 +2336,60 @@ test.describe('이용 조건이 붙은 무료', () => {
     expect(out).toEqual({ kinds: ['always'], status: 'free', cost: 0 })
   })
 })
+
+/* ═══════════════════════════════════════════════════════════════
+ * 대상 한정 감면
+ * ═══════════════════════════════════════════════════════════════ */
+test.describe('대상 한정 감면', () => {
+  test('특정 대상의 N시간 면제를 누구나 받는 무료로 읽지 않는다', async ({ page }) => {
+    /*
+     * "국가보훈대상자 3시간 면제" 를 '최초 3시간 무료'로 읽어 누구에게나 0원이라고 안내했다.
+     * 반대로 함께 적힌 '누구나 받는 무료'는 남아야 한다.
+     */
+    await gotoApp(page)
+    await expect.poll(() => page.evaluate(() => Boolean(window.__parkatzero))).toBe(true)
+
+    const out = await page.evaluate(() => {
+      const bridge = window.__parkatzero!
+      const graces = (notes: string[], charge = '유료') =>
+        notes.map((spcmnt) => {
+          const p = bridge.normalize(
+            { prkplceNm: 'T', latitude: '36.4', longitude: '127.1', parkingchrgeInfo: charge, spcmnt },
+            0,
+          )!
+          return bridge
+            .extractFreeRules(p)
+            .filter((r) => r.kind === 'grace')
+            .map((r) => r.label)
+        })
+      return {
+        대상: graces([
+          '2시간 무료(장애인+국가유공자+고엽제후유증환자)',
+          '4시간면제후 50퍼센트감면(국가유공자+국가보훈대상자)+ 2시간면제후 50퍼센트감면(장애인자동차+전기자동차)',
+          '국가보훈대상자 3시간 면제(초과시 50 감면)',
+          '장애정도가 심한 장애인 1일 1차례 3시간 면제+경차 50 감면',
+          '+50프로 감면(경차)+2시간무료 50프로 감면(장애인)',
+          '경차+장애인차량할인+2시간이내 무료주차',
+          '장애인, 국가유공자(2시간 면제+50퍼센트 할인)',
+          '화물차 1시간 무료',
+        ]),
+        누구나: graces([
+          '최초 30분 무료 / 장애인 50% 감면',
+          '경차 50프로 할인+최초 30분 무료',
+          '최초 30분 무료(장애인 50% 감면)',
+          '최초 30분 무료(장애인 2시간 무료)',
+          '30분 무료, 경차 50% 할인',
+          '장애인 50% 감면 최초 30분 무료',
+        ]),
+        시행: graces(['2시간 무료 시행, 요금감면 등(장애인+경차 50 경감)']),
+        무료주차장: graces(['장애인 2시간 무료'], '무료'),
+      }
+    })
+
+    for (const labels of out.대상) expect(labels).toEqual([])
+    for (const labels of out.누구나) expect(labels).toEqual(['최초 30분 무료'])
+    expect(out.시행).toEqual([['최초 2시간 무료']])
+    // 요금을 안 받는 곳의 규칙은 건드리지 않는다.
+    expect(out.무료주차장).toEqual([['최초 2시간 무료']])
+  })
+})
