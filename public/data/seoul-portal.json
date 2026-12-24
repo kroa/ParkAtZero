@@ -307,12 +307,6 @@
    "capacity": 14
   },
   {
-   "prkplceNo": "PZ-SEOUL-1237608",
-   "prkplceNm": "해운센터 앞(구)",
-   "capacity": 9,
-   "live": true
-  },
-  {
    "prkplceNo": "PZ-SEOUL-1247678",
    "prkplceNm": "망원1-2 공영주차장(구)",
    "live": true
@@ -336,6 +330,11 @@
    "prkplceNo": "PZ-SEOUL-1384016",
    "prkplceNm": "가로공원 지하 주차장(구)",
    "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1423842",
+   "prkplceNm": "마장축산물시장 서문(건물) 공영주차장(구)",
+   "live": true
   },
   {
    "prkplceNo": "PZ-SEOUL-1441342",
@@ -518,30 +517,15 @@
    "capacity": 47
   },
   {
-   "prkplceNo": "PZ-SEOUL-1510112",
-   "prkplceNm": "남평화시장 앞(구)",
-   "capacity": 31
-  },
-  {
    "prkplceNo": "PZ-SEOUL-1510582",
    "prkplceNm": "진양상가(IOT)(구)",
    "capacity": 12
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1510726",
-   "prkplceNm": "코오롱빌딩 옆(구)",
-   "capacity": 10
   },
   {
    "prkplceNo": "PZ-SEOUL-1510781",
    "prkplceNm": "조선호텔 앞(AI카메라)(구)",
    "capacity": 4,
    "live": true
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1511025",
-   "prkplceNm": "한국관광공사 옆(구)",
-   "capacity": 9
   },
   {
    "prkplceNo": "PZ-SEOUL-1512008",
@@ -1014,11 +998,6 @@
    "live": true
   },
   {
-   "prkplceNo": "PZ-SEOUL-172144",
-   "prkplceNm": "강변(건물) 공영주차장(구)",
-   "live": true
-  },
-  {
    "prkplceNo": "PZ-SEOUL-172149",
    "prkplceNm": "용답동(건물) 공영주차장(구)",
    "live": true
@@ -1072,6 +1051,11 @@
    "prkplceNo": "PZ-SEOUL-1910185",
    "prkplceNm": "영동대로86길(구)",
    "capacity": 16
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1913866",
+   "prkplceNm": "옥수유수지(평면) 공영주차장(구)",
+   "live": true
   },
   {
    "prkplceNo": "PZ-SEOUL-1914209",
@@ -1703,11 +1687,6 @@
    "prkplceNo": "PZ-SEOUL-3249086",
    "prkplceNm": "전농1동 공영주차장(구)",
    "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다",
-   "live": true
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-3249120",
-   "prkplceNm": "서초3동 열린문화센터(구)",
    "live": true
   },
   {

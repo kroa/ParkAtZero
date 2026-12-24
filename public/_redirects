@@ -12,3 +12,10 @@
 /sitemaps.xml       /sitemap.xml   301
 /sitemap_index.xml  /sitemap.xml   301
 /sitemap.xml.gz     /sitemap.xml   301
+
+# 인천 행정체제 개편(2026-07-01)으로 동구·서구 주소가 제물포구·서해구로 바뀌었다.
+# 스냅샷이 새 이름을 쓰면서 옛 지역 페이지가 없어졌다. 색인된 주소가 404 가 되지 않게 넘긴다.
+#   /지역/인천광역시/동구/ → /지역/인천광역시/제물포구/
+#   /지역/인천광역시/서구/ → /지역/인천광역시/  (서해구는 무료 요소가 있는 곳이 5곳 미만이라 페이지가 없다)
+/%EC%A7%80%EC%97%AD/%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C/%EB%8F%99%EA%B5%AC/ /%EC%A7%80%EC%97%AD/%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C/%EC%A0%9C%EB%AC%BC%ED%8F%AC%EA%B5%AC/ 301
+/%EC%A7%80%EC%97%AD/%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C/%EC%84%9C%EA%B5%AC/ /%EC%A7%80%EC%97%AD/%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C/ 301
