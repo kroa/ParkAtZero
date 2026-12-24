@@ -218,6 +218,7 @@ export function summarizePerks(rules: FreeRule[]): string | null {
   const unique = [...new Set(targets)]
   // 구매 조건은 다른 대상 조건보다 앞세운다 — 매장 주차장에서 가장 흔하고 실제로 쓰인다.
   if (unique.includes('구매')) return '구매 시 무료'
+  if (unique.includes('이용')) return '이용 시 무료'
   return unique.slice(0, 3).join('·') + ' 무료'
 }
 

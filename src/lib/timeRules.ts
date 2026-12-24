@@ -217,6 +217,64 @@ export function extractRestriction(note: string | undefined): string | undefined
   return m ? m[1] + ' 전용' : undefined
 }
 
+/*
+ * 누구에게나 주는 무료가 아니라 '무언가를 이용해야' 받는 혜택임을 알리는 표현.
+ *
+ * "전통시장 이용객 1시간 무료", "시장상가 이용시 2시간 무료 할인권 배부" 를 '최초 N분 무료'로
+ * 읽어, 시장에 들르지 않아도 0원이라고 안내하고 있었다(실측 평일 14시 1시간 21곳).
+ *
+ * "30분 무료 이용 후" 처럼 무료 뒤에 붙는 '이용'은 조건이 아니라 서술이다.
+ */
+const VISITOR =
+  /(?<!무료\s?(?:주차\s?)?)이용\s*(?:객|자|고객|차량|시(?!\s*간)|할\s*(?:시|때|경우)|하는|한\s*(?:차량|고객|분)|후)|고객(?!\s*(?:만족|센터|센타|지원))|손님|민원|방문(?!\s*\d)|승차권|할인권|충전|쿠폰|(?:영화관|도서관)\s*(?:은|는)?\s*\d+\s*(?:분|시간)/
+
+/** 조건처럼 보이지만 조건이 아닌 말. 조건을 찾기 전에 걷어 낸다. */
+const NOT_CONDITION = [
+  // 주차장을 이용하는 것 자체는 조건이 아니다.
+  /주차장(?:을|의)?\s*(?:이용|방문)\s*(?:객|자|고객|차량|시(?!\s*간))?/g,
+  // "방문객 누구나". 앞에 시설 이름이 붙은 "시장 이용객 누구나" 는 여전히 조건이다.
+  /(?<!(?:시장|상가|매장|마트|점|관|역|센터|청)\s?)(?:방문객|방문자|이용객|이용자)\s*(?:누구나|모두)/g,
+]
+
+function hasVisitorCondition(piece: string): boolean {
+  return VISITOR.test(NOT_CONDITION.reduce((s, re) => s.replace(re, ' '), piece))
+}
+
+/** 조건만 적고 혜택은 다음 조각으로 넘긴 꼴 — "이용 시, 2시간 무료", "이용객 토요일+공휴일 무료". */
+const DANGLING_CONDITION =
+  /(?:이용\s*(?:객|자|고객|시|후)|고객|손님|민원인?)\s*(?:은|는)?[\s:：\]]*(?:(?:평일|토요일|일요일|공휴일|주말|휴일)\s*)*$/
+
+/**
+ * 항목 단위로 자른다. 괄호 안은 한 항목이라 자르지 않고, "1,000원"·"5.18" 의 부호도 건너뛴다.
+ * 조건 없는 뒤쪽 항목("… 무료+일요일 무료")까지 함께 가리지 않기 위해 잘게 나눈다.
+ */
+function splitItems(text: string): Array<{ start: number; end: number }> {
+  const out: Array<{ start: number; end: number }> = []
+  let depth = 0
+  let start = 0
+  for (let i = 0; i < text.length; i++) {
+    const ch = text.charAt(i)
+    if (ch === '(' || ch === '[') depth++
+    else if (ch === ')' || ch === ']') depth = Math.max(0, depth - 1)
+    else if (
+      depth === 0 &&
+      (/[;\n+]/.test(ch) ||
+        (/[,.]/.test(ch) && !/\d/.test(text.charAt(i + 1))) ||
+        (ch === '/' && text.charAt(i - 1) === ' ' && text.charAt(i + 1) === ' '))
+    ) {
+      out.push({ start, end: i })
+      start = i + 1
+    }
+  }
+  out.push({ start, end: text.length })
+  return out
+}
+
+/** 상세 화면이 조건을 그대로 보여 주므로 넉넉히 남긴다. */
+function conditionLabel(piece: string): string {
+  return piece.trim().replace(/^[-*·■※]+/, '').trim().slice(0, 140)
+}
+
 /**
  * 요금 필드와 특기사항(spcmnt) 에서 '무료 규칙'을 추출한다.
  *
@@ -268,12 +326,12 @@ export function extractFreeRules(p: Parking): FreeRule[] {
   {
     /*
      * 조건부 무료를 알아보는 표현들.
-     *  - 구매/영수증/금액 : "1만원 이상 구매시 2시간 무료"
+     *  - 구매/영수증/금액 : "1만원 이상 구매시 2시간 무료", "물건구입시 1시간 무료"
      *  - 강좌/관람/대관   : "강좌 이용시 3시간 무료" (문화센터·영화관 제휴)
      *  - 최대 N시간 무료  : 조건을 채웠을 때의 상한이지 기본 제공이 아니다
      */
     const PURCHASE =
-      /[0-9,]+\s*만?\s*원\s*이상|구매\s*시|구매고객|영수증|쇼핑\s*금액|강좌|수강|문화센터|관람|대관|회원|멤버십|최대\s*[0-9]+\s*(?:분|시간)\s*무료/
+      /[0-9,]+\s*만?\s*원\s*이상|구매\s*시|구입\s*시|구매고객|영수증|쇼핑\s*금액|강좌|수강|문화센터|관람|대관|회원|멤버십|최대\s*[0-9]+\s*(?:분|시간)\s*무료/
     let cursor = 0
     /*
      * 쉼표로는 자르지 않는다. "1만원 이상 구매시, 2시간 무료" 를 갈라 놓으면
@@ -286,10 +344,26 @@ export function extractFreeRules(p: Parking): FreeRule[] {
       rules.push({
         kind: 'targeted',
         target: '구매',
-        // 상세 화면이 조건을 그대로 보여 주므로 넉넉히 남긴다.
-        label: piece.trim().replace(/^[-*·■※]+/, '').trim().slice(0, 140),
+        label: conditionLabel(piece),
       })
       text = mask(text, start, piece.length)
+    }
+  }
+
+  // 0-1) 이용객·민원인처럼 조건이 붙은 무료도 '누구나 무료'가 아니다. 항목 단위로만 덮는다.
+  {
+    let pending: number | null = null
+    for (const { start, end } of splitItems(text)) {
+      const from: number = pending ?? start
+      const piece = text.slice(from, end)
+      if (pending === null && !hasVisitorCondition(piece)) continue
+      if (!/무료|면제/.test(piece)) {
+        pending = DANGLING_CONDITION.test(piece) ? from : null
+        continue
+      }
+      pending = null
+      rules.push({ kind: 'targeted', target: '이용', label: conditionLabel(piece) })
+      text = mask(text, from, piece.length)
     }
   }
 

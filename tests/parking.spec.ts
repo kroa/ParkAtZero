@@ -2264,3 +2264,56 @@ test.describe('무료 종료 시각', () => {
     expect(Number(out.밤새.cost)).toBeGreaterThan(0)
   })
 })
+
+/* ═══════════════════════════════════════════════════════════════
+ * 이용 조건이 붙은 무료
+ * ═══════════════════════════════════════════════════════════════ */
+test.describe('이용 조건이 붙은 무료', () => {
+  test('시설을 이용해야 받는 혜택은 최초 N분 무료로 읽지 않는다', async ({ page }) => {
+    /*
+     * "전통시장 이용객 1시간 무료" 를 '최초 1시간 무료'로 읽어, 시장에 들르지 않아도
+     * 0원이라고 안내했다. 조건은 원문 그대로 남기고 요금 계산에서만 뺀다.
+     */
+    await gotoApp(page)
+    await expect.poll(() => page.evaluate(() => Boolean(window.__parkatzero))).toBe(true)
+
+    const out = await page.evaluate(() => {
+      const bridge = window.__parkatzero!
+      const rulesFor = (spcmnt: string) => {
+        const p = bridge.normalize(
+          { prkplceNm: 'T', latitude: '36.4', longitude: '127.1', parkingchrgeInfo: '유료', spcmnt },
+          0,
+        )!
+        return bridge.extractFreeRules(p).map((r) => r.kind + ':' + r.label)
+      }
+      const kinds = (notes: string[]) => notes.map((n) => rulesFor(n).map((r) => r.split(':')[0]))
+      return {
+        조건: kinds([
+          '전통시장 이용객 1시간 무료',
+          '시장상가 이용시 2시간 무료 할인권 배부',
+          '도서관 이용 시 1시간 무료',
+          '영화관 3시간 무료',
+          '민원방문차량 1시간 무료',
+          '물건구입시 1시간 무료',
+          '시장쿠폰 1시간무료',
+          '매장 이용 시, 2시간 무료',
+          '전통시장 이용객 토요일+공휴일 무료',
+        ]),
+        조건없음: kinds([
+          '주차장 이용시 최초 30분 무료',
+          '최초 30분 무료 이용 후 10분당 500원',
+          '최초 30분 무료(이용객 모두)',
+          '방문객 누구나 1시간 무료',
+        ]),
+        섞임: rulesFor('전통시장 이용객 1시간 무료+일요일+공휴일 무료개방'),
+        누구나: rulesFor('방문객 누구나 무료'),
+      }
+    })
+
+    for (const rules of out.조건) expect(rules).toEqual(['targeted'])
+    for (const rules of out.조건없음) expect(rules).toEqual(['grace'])
+    // 조건 없는 뒤쪽 요일 무료까지 가리면 안 된다.
+    expect(out.섞임).toEqual(['targeted:전통시장 이용객 1시간 무료', 'dayType:공휴일 무료', 'weekdays:일요일 무료'])
+    expect(out.누구나.join()).not.toContain('targeted')
+  })
+})
