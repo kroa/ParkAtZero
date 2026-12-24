@@ -2298,6 +2298,8 @@ test.describe('이용 조건이 붙은 무료', () => {
           '시장쿠폰 1시간무료',
           '매장 이용 시, 2시간 무료',
           '전통시장 이용객 토요일+공휴일 무료',
+          '전통시장 이용객에 한해, 1시간 무료',
+          '전통시장 이용객(상인 포함), 1시간 무료',
         ]),
         조건없음: kinds([
           '주차장 이용시 최초 30분 무료',
@@ -2315,5 +2317,22 @@ test.describe('이용 조건이 붙은 무료', () => {
     // 조건 없는 뒤쪽 요일 무료까지 가리면 안 된다.
     expect(out.섞임).toEqual(['targeted:전통시장 이용객 1시간 무료', 'dayType:공휴일 무료', 'weekdays:일요일 무료'])
     expect(out.누구나.join()).not.toContain('targeted')
+  })
+
+  test('무료 주차장에는 이용 조건 안내를 새로 붙이지 않는다', async ({ page }) => {
+    await gotoApp(page)
+    await expect.poll(() => page.evaluate(() => Boolean(window.__parkatzero))).toBe(true)
+
+    const out = await page.evaluate(() => {
+      const bridge = window.__parkatzero!
+      const p = bridge.normalize(
+        { prkplceNm: 'T', latitude: '36.4', longitude: '127.1', parkingchrgeInfo: '무료', spcmnt: '민원인 우선주차 외 무료' },
+        0,
+      )!
+      const e = bridge.evaluate(p, '2026-09-15T14:00:00+09:00', 60) as { status: string; cost: number | null }
+      return { kinds: bridge.extractFreeRules(p).map((r) => r.kind), status: e.status, cost: e.cost }
+    })
+
+    expect(out).toEqual({ kinds: ['always'], status: 'free', cost: 0 })
   })
 })

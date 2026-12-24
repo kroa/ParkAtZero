@@ -242,7 +242,7 @@ function hasVisitorCondition(piece: string): boolean {
 
 /** 조건만 적고 혜택은 다음 조각으로 넘긴 꼴 — "이용 시, 2시간 무료", "이용객 토요일+공휴일 무료". */
 const DANGLING_CONDITION =
-  /(?:이용\s*(?:객|자|고객|시|후)|고객|손님|민원인?)\s*(?:은|는)?[\s:：\]]*(?:(?:평일|토요일|일요일|공휴일|주말|휴일)\s*)*$/
+  /(?:이용\s*(?:객|자|고객|시|후)|고객|손님|민원인?)\s*(?:\([^)]*\)\s*)?(?:에\s*(?:한해서?|한하여)|은|는)?[\s:：\]]*(?:(?:평일|토요일|일요일|공휴일|주말|휴일)\s*)*$/
 
 /**
  * 항목 단위로 자른다. 괄호 안은 한 항목이라 자르지 않고, "1,000원"·"5.18" 의 부호도 건너뛴다.
@@ -351,7 +351,9 @@ export function extractFreeRules(p: Parking): FreeRule[] {
   }
 
   // 0-1) 이용객·민원인처럼 조건이 붙은 무료도 '누구나 무료'가 아니다. 항목 단위로만 덮는다.
-  {
+  // 요금을 안 받는 주차장은 건너뛴다. "민원인 우선주차 외 무료" 같은 안내에
+  // '조건을 채우면 무료' 상자가 붙으면 유료인 것처럼 읽힌다.
+  if (p.chargeType !== '무료') {
     let pending: number | null = null
     for (const { start, end } of splitItems(text)) {
       const from: number = pending ?? start
