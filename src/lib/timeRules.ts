@@ -226,7 +226,7 @@ export function extractRestriction(note: string | undefined): string | undefined
  * "30분 무료 이용 후" 처럼 무료 뒤에 붙는 '이용'은 조건이 아니라 서술이다.
  */
 const VISITOR =
-  /(?<!무료\s?(?:주차\s?)?)이용\s*(?:객|자|고객|차량|시(?!\s*간)|할\s*(?:시|때|경우)|하는|한\s*(?:차량|고객|분)|후)|고객(?!\s*(?:만족|센터|센타|지원))|손님|민원|방문(?!\s*\d)|승차권|할인권|충전|쿠폰|(?:영화관|도서관)\s*(?:은|는)?\s*\d+\s*(?:분|시간)/
+  /(?<!무료\s?(?:주차\s?)?)이용\s*(?:객|자|고객|차량|시(?!\s*간)|할\s*(?:시|때|경우)|하는|한\s*(?:차량|고객|분)|후)|고객(?!\s*(?:만족|센터|센타|지원))|손님|민원|방문(?!\s*\d)|승차권|할인권|충전(?!\s*(?:구역|시설|소|기)?\s*(?:있|설치|구비))|쿠폰|(?:영화관|도서관)\s*(?:은|는)?\s*\d+\s*(?:분|시간)/
 
 /** 조건처럼 보이지만 조건이 아닌 말. 조건을 찾기 전에 걷어 낸다. */
 const NOT_CONDITION = [
@@ -301,6 +301,11 @@ function targetParenLength(rest: string): number {
   return DISCOUNT_TARGET.test(inside) && !/할인|감면|경감|무료|면제|반값|%|퍼센트|프로/.test(inside) ? i : 0
 }
 
+/** 혜택 없이 대상 이름만 적은 항목 — "장애인", "국가유공자", "장애인차량할인". */
+function isBareTarget(item: string): boolean {
+  return DISCOUNT_TARGET.test(item) && !item.includes(MASK) && !/무료|면제|\d\s*(?:%|퍼센트|프로|시간|분)/.test(item)
+}
+
 /** 마지막으로 열린 채 남은 괄호의 다음 위치. 없으면 0. */
 function openParenEnd(text: string): number {
   const open: number[] = []
@@ -317,14 +322,20 @@ function openParenEnd(text: string): number {
  * "국가보훈대상자 3시간 면제" 를 '최초 3시간 무료'로 읽어 누구에게나 0원이라고 안내했다.
  * 누구 몫인지 애매하면("경차+장애인차량할인+2시간이내 무료주차") 무료로 보지 않는다.
  */
-function targetedTimeSpans(text: string): Array<{ start: number; end: number }> {
-  const out: Array<{ start: number; end: number }> = []
+function targetedTimeSpans(text: string): Array<{ start: number; end: number; label: string }> {
+  const out: Array<{ start: number; end: number; label: string }> = []
   let previous: { text: string; end: number } | null = null
+  /** 바로 앞에 이어진 대상 이름들이 시작하는 곳. 조건 문구에서 대상이 빠지지 않게 한다. */
+  let listStart: number | null = null
 
   for (const { start, end } of splitItems(text)) {
     const item = text.slice(start, end)
+    // "장애인 50% 감면+30분 무료" 처럼 앞의 대상이 제 할인율을 가졌으면 이어받지 않는다.
     const listedAfterTarget =
-      previous !== null && text[previous.end] === '+' && DISCOUNT_TARGET.test(previous.text)
+      previous !== null &&
+      text[previous.end] === '+' &&
+      DISCOUNT_TARGET.test(previous.text) &&
+      !/반값|\d\s*(?:%|퍼센트|프로)/.test(previous.text)
     let from = 0
     let targetedBefore = false
 
@@ -334,7 +345,8 @@ function targetedTimeSpans(text: string): Array<{ start: number; end: number }> 
       const lead = item.slice(from, at)
       const paren0 = openParenEnd(lead)
       // ")/ " 로 이어 적은 앞 항목은 조건 문구에 넣지 않는다.
-      const prefix = lead.slice(paren0).split(/\/\s/).pop() ?? ''
+      // "직원 친절!", "충전구역 있음" 같은 앞 문장은 대상이 아니다.
+      const prefix = lead.slice(paren0).split(/\/\s|[!?]|있음|있습니다|설치|구비/).pop() ?? ''
       // "국가유공자(2시간 면제+50% 할인)" — 괄호 앞의 말이 대상이다.
       const owner = paren0 > 0 ? (/[^\s(+,]*\s*\($/.exec(lead.slice(0, paren0))?.[0] ?? '') : ''
       const prefixStart = at - prefix.length
@@ -348,11 +360,21 @@ function targetedTimeSpans(text: string): Array<{ start: number; end: number }> 
 
       // 대상이 괄호 앞에 있으면 괄호를 닫는 데까지가 그 대상의 몫이다.
       const tail = paren || (owner ? (/^[^()]*\)/.exec(item.slice(matchEnd))?.[0].length ?? 0) : 0)
-      if (targeted) out.push({ start: start + prefixStart - owner.length, end: start + matchEnd + tail })
+      if (targeted) {
+        const spanStart = start + prefixStart - owner.length
+        const spanEnd = start + matchEnd + tail
+        // "무료" 뒤의 "주차·개방" 까지 적어야 문장이 끊기지 않는다.
+        const trailing = tail ? '' : (/^(?:\s*(?:주차|개방|운영|가능))*/.exec(item.slice(matchEnd))?.[0] ?? '')
+        const atItemStart = text.slice(start, spanStart).trim() === ''
+        const labelStart = atItemStart && listStart !== null ? listStart : spanStart
+        out.push({ start: spanStart, end: spanEnd, label: text.slice(labelStart, spanEnd) + trailing })
+      }
       targetedBefore = targeted
       from = matchEnd + tail
     }
     previous = { text: item, end }
+    const joined = text[end] === '+' || text[end] === ','
+    listStart = joined && isBareTarget(item) ? (listStart ?? start) : null
   }
   return out
 }
@@ -446,7 +468,7 @@ export function extractFreeRules(p: Parking): FreeRule[] {
 
   // 0-1) 이용객·민원인처럼 조건이 붙은 무료도 '누구나 무료'가 아니다. 항목 단위로만 덮는다.
   // 요금을 안 받는 주차장은 건너뛴다. "민원인 우선주차 외 무료" 같은 안내에
-  // '조건을 채우면 무료' 상자가 붙으면 유료인 것처럼 읽힌다.
+  // '조건·대상에 따라 무료' 상자가 붙으면 유료인 것처럼 읽힌다.
   if (p.chargeType !== '무료') {
     let pending: number | null = null
     for (const { start, end } of splitItems(text)) {
@@ -465,8 +487,8 @@ export function extractFreeRules(p: Parking): FreeRule[] {
 
   // 0-2) 유공자·장애인 등 대상에게만 주는 'N시간 면제'. 무료 주차장은 건드리지 않는다.
   if (p.chargeType !== '무료') {
-    for (const { start, end } of targetedTimeSpans(text)) {
-      rules.push({ kind: 'targeted', target: '대상', label: conditionLabel(text.slice(start, end)) })
+    for (const { start, end, label } of targetedTimeSpans(text)) {
+      rules.push({ kind: 'targeted', target: '대상', label: conditionLabel(label) })
       text = mask(text, start, end - start)
     }
   }

@@ -574,7 +574,7 @@ test.describe('조건부 혜택', () => {
     await card.click()
     // 상세에는 조건 원문이 펼쳐진다.
     await expect(page.getByTestId('detail-perks')).toBeVisible()
-    await expect(page.getByTestId('detail-perks')).toContainText('조건을 채우면 무료')
+    await expect(page.getByTestId('detail-perks')).toContainText('조건·대상에 따라 무료')
   })
 
   test('시간제 무료는 그 시간까지만 0원이고 넘기면 요금을 모른다고 한다', async ({ page }) => {
@@ -2426,5 +2426,36 @@ test.describe('시간 밖 무료', () => {
     expect(out[0]).toEqual({ 낮: 'paid', kinds: ['window', 'window'], 밤: 'free' })
     expect(out[1]!.낮).toBe('paid')
     expect(out[1]!.kinds).toEqual(['window', 'window'])
+  })
+})
+
+test.describe('대상 감면 문구', () => {
+  test('대상이 온전히 보이고, 무관한 앞 문장은 대상으로 읽지 않는다', async ({ page }) => {
+    await gotoApp(page)
+    await expect.poll(() => page.evaluate(() => Boolean(window.__parkatzero))).toBe(true)
+
+    const out = await page.evaluate(() => {
+      const bridge = window.__parkatzero!
+      const rules = (spcmnt: string) => {
+        const p = bridge.normalize(
+          { prkplceNm: 'T', latitude: '36.4', longitude: '127.1', parkingchrgeInfo: '유료', spcmnt },
+          0,
+        )!
+        return bridge.extractFreeRules(p)
+      }
+      return {
+        문구: [
+          '경차+장애인차량할인+2시간이내 무료주차',
+          '경차 60퍼센트 할인+장애인, 국가유공자(2시간 면제+50퍼센트 할인)',
+        ].map((n) => rules(n).filter((r) => r.kind === 'targeted').map((r) => r.label)),
+        누구나: ['직원 친절! 30분 무료', '전기차 충전구역 있음 30분 무료', '장애인 50% 감면+30분 무료'].map((n) =>
+          rules(n).filter((r) => r.kind === 'grace').map((r) => r.label),
+        ),
+      }
+    })
+
+    expect(out.문구[0]).toContain('경차+장애인차량할인+2시간이내 무료주차')
+    expect(out.문구[1]).toContain('장애인, 국가유공자(2시간 면제+50퍼센트 할인)')
+    for (const labels of out.누구나) expect(labels).toEqual(['최초 30분 무료'])
   })
 })

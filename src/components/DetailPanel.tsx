@@ -125,7 +125,7 @@ export function DetailPanel({ item, isSample, onClose, className }: Props) {
           <div data-testid="detail-perks" className="mt-3 rounded-xl bg-brand-500/[0.07] px-3 py-2.5">
             <p className="flex items-center gap-1.5 text-[12px] font-bold text-brand-700 dark:text-brand-300">
               <Tag className="h-3.5 w-3.5" strokeWidth={2.6} />
-              조건을 채우면 무료
+              조건·대상에 따라 무료
             </p>
             <ul className="mt-1.5 space-y-1">
               {perks.map((p) => (
