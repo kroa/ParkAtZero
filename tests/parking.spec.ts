@@ -2393,3 +2393,38 @@ test.describe('대상 한정 감면', () => {
     expect(out.무료주차장).toEqual([['최초 2시간 무료']])
   })
 })
+
+test.describe('시간 밖 무료', () => {
+  test("'이외·외' 는 징수시간의 바깥만 무료다", async ({ page }) => {
+    /* "유료운영시간(평일 09~18시) 이외는 무료" 를 '평일 무료'로 읽어 평일 낮이 0원이었다. */
+    await gotoApp(page)
+    await expect.poll(() => page.evaluate(() => Boolean(window.__parkatzero))).toBe(true)
+
+    const out = await page.evaluate(() => {
+      const bridge = window.__parkatzero!
+      return ['유료운영시간(평일 09:00 ~ 18:00) 이외는 무료', '평일 운영시간 외 무료'].map((spcmnt) => {
+        const p = bridge.normalize(
+          {
+            prkplceNm: 'T', latitude: '36.4', longitude: '127.1', parkingchrgeInfo: '유료', spcmnt,
+            basicTime: '30', basicCharge: '500', addUnitTime: '10', addUnitCharge: '200',
+            weekdayOperOpenHhmm: '0000', weekdayOperColseHhmm: '0000',
+          },
+          0,
+        )!
+        // 두 번째 문구는 시각이 없어 운영시간 칸을 따른다.
+        if (spcmnt.startsWith('평일')) p.hours.weekday = { open: 540, close: 1080, allDay: false }
+        else p.hours.weekday = { open: 0, close: 1440, allDay: true }
+        const at = (iso: string) => (bridge.evaluate(p, iso, 60) as { status: string }).status
+        return {
+          낮: at('2026-09-16T14:00:00+09:00'),
+          kinds: bridge.extractFreeRules(p).map((r) => r.kind),
+          밤: at('2026-09-16T21:00:00+09:00'),
+        }
+      })
+    })
+
+    expect(out[0]).toEqual({ 낮: 'paid', kinds: ['window', 'window'], 밤: 'free' })
+    expect(out[1]!.낮).toBe('paid')
+    expect(out[1]!.kinds).toEqual(['window', 'window'])
+  })
+})

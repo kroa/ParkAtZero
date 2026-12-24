@@ -362,6 +362,13 @@ function conditionLabel(piece: string): string {
   return piece.trim().replace(/^[-*·■※]+/, '').trim().slice(0, 140)
 }
 
+/** "유료운영시간(평일 09:00~18:00) 이외는 무료", "평일 운영시간 외 무료" */
+const OUTSIDE_WEEKDAY =
+  /평일[^,;+/]{0,30}?(?:(\d{1,2})(?::(\d{2}))?\s*시?\s*[~-]\s*(\d{1,2})(?::(\d{2}))?\s*시?|운영\s*시간)\s*[)\]]?\s*(?:이외|외)\s*(?:의\s*)?(?:시간대?)?\s*(?:에는|는|은|에)?\s*(?:무료|면제)(?:\s*(?:개방|운영))?/g
+
+/** "공휴일 외 무료" — 그 요일을 '뺀' 날이 무료라는 뜻이라 요일 무료로 읽으면 뒤집힌다. */
+const EXCEPT_DAY = /(?:평일|토요일|일요일|공휴일|주말|휴일)\s*(?:이외|외(?![가-힣]))[^,;+/]{0,8}?(?:무료|면제)/g
+
 /**
  * 요금 필드와 특기사항(spcmnt) 에서 '무료 규칙'을 추출한다.
  *
@@ -463,6 +470,27 @@ export function extractFreeRules(p: Parking): FreeRule[] {
       text = mask(text, start, end - start)
     }
   }
+
+  /*
+   * 0-3) '이외·외' 는 적힌 시간의 바깥이 무료라는 뜻이다. 아래 요일 규칙이 '평일 무료'로
+   * 읽어 징수시간인 평일 낮을 0원으로 안내했다. 바깥 시간대만 무료로 남긴다.
+   */
+  text = scan(text, OUTSIDE_WEEKDAY, (m) => {
+    const hours = p.hours.weekday
+    const open = m[1] ? Number(m[1]) * 60 + Number(m[2] ?? 0) : hours && !hours.allDay ? hours.open : null
+    const close = m[3] ? Number(m[3]) * 60 + Number(m[4] ?? 0) : hours && !hours.allDay ? hours.close : null
+    // 시간을 알 수 없거나 자정을 넘는 운영이면 규칙을 만들지 않는다.
+    if (open === null || close === null || open >= close) return
+    const days: DayType[] = ['weekday']
+    if (open > 0) {
+      rules.push({ kind: 'window', from: 0, to: open, days, label: '평일 ' + formatMinuteOfDay(open) + ' 이전 무료' })
+    }
+    if (close < DAY_MINUTES) {
+      const label = '평일 ' + formatMinuteOfDay(close) + ' 이후 무료'
+      rules.push({ kind: 'window', from: close, to: DAY_MINUTES, days, label })
+    }
+  })
+  text = scan(text, EXCEPT_DAY, () => {})
 
   // 1) "20시~08시 무료", "20:00 ~ 익일 08:00 무료"
   text = scan(
