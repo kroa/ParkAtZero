@@ -2,7 +2,7 @@
  "source": "서울시 주차정보안내시스템(서울주차정보)",
  "sourceUrl": "https://parking.seoul.go.kr/search/parking/main.do",
  "note": "공개 Open API 가 아닌 내부 조회 경로. 예고 없이 바뀔 수 있다.",
- "fetchedOn": "2026-09-20",
+ "fetchedOn": "2026-12-23",
  "rows": [
   {
    "prkplceNo": "PZ-SEOUL-1163833",
@@ -41,6 +41,11 @@
    "live": true
   },
   {
+   "prkplceNo": "PZ-SEOUL-1366600",
+   "prkplceNm": "학여울역 공영주차장(시)",
+   "live": true
+  },
+  {
    "prkplceNo": "PZ-SEOUL-1367773",
    "prkplceNm": "가산동 금천교 공영주차장(시)",
    "capacity": 37
@@ -71,8 +76,7 @@
   {
    "prkplceNo": "PZ-SEOUL-1430042",
    "prkplceNm": "남대문 시장 관광버스전용 주차장(시)",
-   "capacity": 2,
-   "live": true
+   "capacity": 2
   },
   {
    "prkplceNo": "PZ-SEOUL-1451364",
@@ -122,7 +126,7 @@
   {
    "prkplceNo": "PZ-SEOUL-1475224",
    "prkplceNm": "성내역(잠실나루역) 공영주차장(시)",
-   "capacity": 28
+   "capacity": 27
   },
   {
    "prkplceNo": "PZ-SEOUL-1496233",
@@ -205,7 +209,7 @@
   {
    "prkplceNo": "PZ-SEOUL-1563914",
    "prkplceNm": "여의서로 공영주차장(시)",
-   "capacity": 84
+   "capacity": 82
   },
   {
    "prkplceNo": "PZ-SEOUL-1576126",
@@ -243,6 +247,16 @@
    "live": true
   },
   {
+   "prkplceNo": "PZ-SEOUL-171900",
+   "prkplceNm": "훈련원공원 공영주차장(시)",
+   "live": true
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1913606",
+   "prkplceNm": "훈련원공원 앞 관광버스 전용 주차장(시)",
+   "capacity": 2
+  },
+  {
    "prkplceNo": "PZ-SEOUL-2983079",
    "prkplceNm": "난지중앙로노상공영주차장(시)",
    "capacity": 34
@@ -254,12 +268,12 @@
   },
   {
    "prkplceNo": "PZ-SEOUL-1033125",
-   "prkplceNm": "압구정 428 공영주차장(구)",
+   "prkplceNm": "압구정428 공영주차장(구)",
    "live": true
   },
   {
    "prkplceNo": "PZ-SEOUL-1040225",
-   "prkplceNm": "논현로22길(구)",
+   "prkplceNm": "논현로22길 공영주차장(구)",
    "live": true
   },
   {
@@ -269,7 +283,7 @@
   },
   {
    "prkplceNo": "PZ-SEOUL-1042421",
-   "prkplceNm": "언주초 공영주차장(구)",
+   "prkplceNm": "언주초교 공영주차장(구)",
    "live": true
   },
   {
@@ -278,12 +292,12 @@
    "live": true
   },
   {
-   "prkplceNo": "PZ-SEOUL-1189778",
-   "prkplceNm": "신답고가 주변(구)",
-   "capacity": 22
+   "prkplceNo": "PZ-SEOUL-1190919",
+   "prkplceNm": "장안보성연립노상주차장(구)",
+   "capacity": 12
   },
   {
-   "prkplceNo": "PZ-SEOUL-1193467",
+   "prkplceNo": "PZ-SEOUL-1193468",
    "prkplceNm": "동대문소방서노상(구)",
    "capacity": 9
   },
@@ -293,8 +307,9 @@
    "capacity": 14
   },
   {
-   "prkplceNo": "PZ-SEOUL-1247661",
-   "prkplceNm": "광진광장 공영주차장(구)",
+   "prkplceNo": "PZ-SEOUL-1237608",
+   "prkplceNm": "해운센터 앞(구)",
+   "capacity": 9,
    "live": true
   },
   {
@@ -304,7 +319,7 @@
   },
   {
    "prkplceNo": "PZ-SEOUL-1364468",
-   "prkplceNm": "탄천제2호 공영주차장(구)",
+   "prkplceNm": "탄천2호 공영주차장(구)",
    "live": true
   },
   {
@@ -318,69 +333,49 @@
    "live": true
   },
   {
-   "prkplceNo": "PZ-SEOUL-1370269",
-   "prkplceNm": "이경시장 공영주차장(구)",
-   "capacity": 27
-  },
-  {
    "prkplceNo": "PZ-SEOUL-1384016",
    "prkplceNm": "가로공원 지하 주차장(구)",
    "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
   },
   {
-   "prkplceNo": "PZ-SEOUL-1423842",
-   "prkplceNm": "마장축산물시장 서문(건물) 공영주차장(구)",
-   "live": true
-  },
-  {
    "prkplceNo": "PZ-SEOUL-1441342",
-   "prkplceNm": "도곡초 공영주차장(구)",
+   "prkplceNm": "도곡초교 공영주차장(구)",
    "live": true
   },
   {
-   "prkplceNo": "PZ-SEOUL-1451409",
-   "prkplceNm": "낙산성곽 버스전용 주차장(구)",
-   "capacity": 9
+   "prkplceNo": "PZ-SEOUL-1441360",
+   "prkplceNm": "역삼문화공원 제2호 주차장(구)",
+   "live": true
   },
   {
-   "prkplceNo": "PZ-SEOUL-1451594",
+   "prkplceNo": "PZ-SEOUL-1448769",
+   "prkplceNm": "경부제3녹지공영주차장(구)",
+   "live": true
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1451408",
    "prkplceNm": "종각(구)",
    "capacity": 13
   },
   {
+   "prkplceNo": "PZ-SEOUL-1451411",
+   "prkplceNm": "낙산성곽 버스전용 주차장(구)",
+   "capacity": 9
+  },
+  {
    "prkplceNo": "PZ-SEOUL-1451912",
-   "prkplceNm": "광화문빌딩(구)",
+   "prkplceNm": "광화문빌딩 앞(구)",
    "capacity": 16
   },
   {
-   "prkplceNo": "PZ-SEOUL-1451913",
-   "prkplceNm": "삼청공원앞(구)",
-   "capacity": 18
+   "prkplceNo": "PZ-SEOUL-1453904",
+   "prkplceNm": "주공12단지상가뒤(구)",
+   "capacity": 22
   },
   {
-   "prkplceNo": "PZ-SEOUL-1453816",
-   "prkplceNm": "수락산디자인서울거리(구)",
-   "capacity": 71
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1453857",
-   "prkplceNm": "주공7단지옆(구)",
-   "capacity": 17
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1453979",
+   "prkplceNo": "PZ-SEOUL-1453982",
    "prkplceNm": "(구)북부지법주변(구)",
    "capacity": 11
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1454055",
-   "prkplceNm": "주공6단지상가주변(구)",
-   "capacity": 40
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1454202",
-   "prkplceNm": "청구건영아파트옆(구)",
-   "capacity": 42
   },
   {
    "prkplceNo": "PZ-SEOUL-1486978",
@@ -388,64 +383,68 @@
    "capacity": 33
   },
   {
-   "prkplceNo": "PZ-SEOUL-1495478",
-   "prkplceNm": "논현로28길 노상공영 주차장(구)",
-   "capacity": 66
+   "prkplceNo": "PZ-SEOUL-1495130",
+   "prkplceNm": "선릉로146길(구)",
+   "capacity": 30
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1495387",
+   "prkplceNm": "헌릉로745길(구)",
+   "capacity": 217
   },
   {
    "prkplceNo": "PZ-SEOUL-1495566",
-   "prkplceNm": "논현로28길 노상공영 주차장(구)",
-   "capacity": 66,
-   "live": true
+   "prkplceNm": "논현로28길(구)",
+   "capacity": 66
   },
   {
    "prkplceNo": "PZ-SEOUL-1495580",
    "prkplceNm": "테헤란로64길(구)",
-   "capacity": 12,
+   "capacity": 6,
    "live": true
   },
   {
    "prkplceNo": "PZ-SEOUL-1495582",
    "prkplceNm": "도산대로45길(구)",
-   "capacity": 32
+   "capacity": 31
   },
   {
    "prkplceNo": "PZ-SEOUL-1495594",
-   "prkplceNm": "선릉로132길 노상공영 주차장(구)",
-   "capacity": 17,
-   "live": true
+   "prkplceNm": "선릉로132길(구)",
+   "capacity": 17
   },
   {
    "prkplceNo": "PZ-SEOUL-1495596",
    "prkplceNm": "영동대로85길(구)",
-   "capacity": 95,
+   "capacity": 76,
    "live": true
   },
   {
    "prkplceNo": "PZ-SEOUL-1495622",
    "prkplceNm": "남부순환로397길(구)",
-   "capacity": 33,
+   "capacity": 31,
    "live": true
   },
   {
    "prkplceNo": "PZ-SEOUL-1495682",
    "prkplceNm": "영동대로96길(구)",
-   "capacity": 81
+   "capacity": 34
   },
   {
    "prkplceNo": "PZ-SEOUL-1495734",
    "prkplceNm": "언주로147길(구)",
-   "capacity": 13
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1495804",
-   "prkplceNm": "영동대로85길(구)",
-   "capacity": 95
+   "capacity": 13,
+   "live": true
   },
   {
    "prkplceNo": "PZ-SEOUL-1496801",
    "prkplceNm": "개포주공5단지북측(구)",
    "capacity": 58
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1503194",
+   "prkplceNm": "배다리동길 노상공영주차장(구)",
+   "capacity": 300
   },
   {
    "prkplceNo": "PZ-SEOUL-1503430",
@@ -469,14 +468,9 @@
    "capacity": 249
   },
   {
-   "prkplceNo": "PZ-SEOUL-1504402",
+   "prkplceNo": "PZ-SEOUL-1504263",
    "prkplceNm": "방신시장 고객주차장(구)",
    "capacity": 10
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1504483",
-   "prkplceNm": "가양3동 황금내공원길(구)",
-   "capacity": 80
   },
   {
    "prkplceNo": "PZ-SEOUL-1504492",
@@ -484,33 +478,28 @@
    "capacity": 59
   },
   {
-   "prkplceNo": "PZ-SEOUL-1504622",
-   "prkplceNm": "망원 유료 주차장(구)",
-   "capacity": 86
-  },
-  {
    "prkplceNo": "PZ-SEOUL-1504664",
    "prkplceNm": "용강동 노상 공영주차장(구)",
    "capacity": 63
   },
   {
-   "prkplceNo": "PZ-SEOUL-1505123",
+   "prkplceNo": "PZ-SEOUL-1504911",
+   "prkplceNm": "망원 유료 주차장(구)",
+   "capacity": 86
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1505305",
    "prkplceNm": "경남 공영주차장(구)",
    "capacity": 21
   },
   {
-   "prkplceNo": "PZ-SEOUL-1506891",
+   "prkplceNo": "PZ-SEOUL-1507709",
    "prkplceNm": "연남 유료 주차장(구)",
    "capacity": 78
   },
   {
-   "prkplceNo": "PZ-SEOUL-1508823",
-   "prkplceNm": "청기와 유료 주차장(구)",
-   "capacity": 84
-  },
-  {
    "prkplceNo": "PZ-SEOUL-1509377",
-   "prkplceNm": "세운대림상가(서측)(구)",
+   "prkplceNm": "대림상가(서측)(구)",
    "capacity": 25
   },
   {
@@ -520,18 +509,23 @@
   },
   {
    "prkplceNo": "PZ-SEOUL-1509934",
-   "prkplceNm": "세운대림상가(동측)(구)",
+   "prkplceNm": "대림상가(동측)(구)",
    "capacity": 22
   },
   {
-   "prkplceNo": "PZ-SEOUL-1510050",
+   "prkplceNo": "PZ-SEOUL-1510057",
    "prkplceNm": "당인 유료 주차장(구)",
    "capacity": 47
   },
   {
    "prkplceNo": "PZ-SEOUL-1510112",
-   "prkplceNm": "남평화시장(구)",
-   "capacity": 32
+   "prkplceNm": "남평화시장 앞(구)",
+   "capacity": 31
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1510582",
+   "prkplceNm": "진양상가(IOT)(구)",
+   "capacity": 12
   },
   {
    "prkplceNo": "PZ-SEOUL-1510726",
@@ -539,18 +533,29 @@
    "capacity": 10
   },
   {
+   "prkplceNo": "PZ-SEOUL-1510781",
+   "prkplceNm": "조선호텔 앞(AI카메라)(구)",
+   "capacity": 4,
+   "live": true
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1511025",
+   "prkplceNm": "한국관광공사 옆(구)",
+   "capacity": 9
+  },
+  {
    "prkplceNo": "PZ-SEOUL-1512008",
    "prkplceNm": "남대문피혁상가 남측(구)",
    "capacity": 24
   },
   {
-   "prkplceNo": "PZ-SEOUL-1512341",
-   "prkplceNm": "중곡복개천 공영주차장(구)",
-   "capacity": 55
+   "prkplceNo": "PZ-SEOUL-1513624",
+   "prkplceNm": "신성시장길노상공영주차장(구)",
+   "capacity": 4
   },
   {
    "prkplceNo": "PZ-SEOUL-1513907",
-   "prkplceNm": "신성시장길공영노상주차장(구)",
+   "prkplceNm": "중곡복개천 공영주차장(B)(구)",
    "capacity": 17
   },
   {
@@ -559,18 +564,24 @@
    "capacity": 39
   },
   {
+   "prkplceNo": "PZ-SEOUL-1522041",
+   "prkplceNm": "거주자우선주차장(구)",
+   "capacity": 29,
+   "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
+  },
+  {
    "prkplceNo": "PZ-SEOUL-1522168",
    "prkplceNm": "주양쇼핑앞 노상주차장(구)",
    "capacity": 33,
    "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
   },
   {
-   "prkplceNo": "PZ-SEOUL-1526725",
+   "prkplceNo": "PZ-SEOUL-1525802",
    "prkplceNm": "가산디지털환승(구)",
    "capacity": 41
   },
   {
-   "prkplceNo": "PZ-SEOUL-1526743",
+   "prkplceNo": "PZ-SEOUL-1526227",
    "prkplceNm": "LG텔레콤(구)",
    "capacity": 39
   },
@@ -580,46 +591,29 @@
    "capacity": 52
   },
   {
-   "prkplceNo": "PZ-SEOUL-1536637",
+   "prkplceNo": "PZ-SEOUL-1534493",
+   "prkplceNm": "장한평자동차시장 노상공영주차장(구)",
+   "capacity": 188
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1535730",
+   "prkplceNm": "성수역 3번출구 앞(구)",
+   "capacity": 46
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1535736",
    "prkplceNm": "마장축산물시장 남문(구)",
    "capacity": 175
   },
   {
-   "prkplceNo": "PZ-SEOUL-1538694",
-   "prkplceNm": "성수역 3번출구 앞(구)",
-   "capacity": 92
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1538796",
-   "prkplceNm": "장한평자동차시장 노상공영주차장(구)",
-   "capacity": 310
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1538943",
+   "prkplceNo": "PZ-SEOUL-1536469",
    "prkplceNm": "KT성수분국 앞(구)",
-   "capacity": 163
+   "capacity": 110
   },
   {
-   "prkplceNo": "PZ-SEOUL-1542854",
-   "prkplceNm": "KBS별관뒤 노상주차장(구)",
-   "capacity": 24
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1542963",
-   "prkplceNm": "도림고가 노상주차장(구)",
-   "capacity": 46,
-   "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1543175",
-   "prkplceNm": "교보생명 앞 노상주차장(구)",
-   "capacity": 9,
-   "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1543176",
-   "prkplceNm": "문래동주민센터 앞 노상주차장(구)",
-   "capacity": 13,
+   "prkplceNo": "PZ-SEOUL-1541383",
+   "prkplceNm": "경남아파트 앞 노상주차장(구)",
+   "capacity": 7,
    "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
   },
   {
@@ -628,35 +622,83 @@
    "capacity": 17
   },
   {
-   "prkplceNo": "PZ-SEOUL-1543279",
-   "prkplceNm": "산업은행앞 노상주차장(구)",
+   "prkplceNo": "PZ-SEOUL-1543335",
+   "prkplceNm": "한국거래소앞 노상주차장(구)",
+   "capacity": 46
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1543423",
+   "prkplceNm": "여의도백화점 앞 노상주차장(구)",
+   "capacity": 13
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1544029",
+   "prkplceNm": "렉싱턴호텔뒤 노상주차장(구)",
    "capacity": 11
   },
   {
-   "prkplceNo": "PZ-SEOUL-1543292",
+   "prkplceNo": "PZ-SEOUL-1544051",
+   "prkplceNm": "양남사거리 앞 노상주차장(구)",
+   "capacity": 8,
+   "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1544062",
+   "prkplceNm": "대신시장 노상주차장(구)",
+   "capacity": 30,
+   "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1544075",
    "prkplceNm": "MBC방송국뒤 노상주차장(구)",
    "capacity": 63
   },
   {
-   "prkplceNo": "PZ-SEOUL-1543307",
-   "prkplceNm": "KBS본관 앞 노상주차장(구)",
-   "capacity": 51
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1543332",
-   "prkplceNm": "성애병원 앞 노상주차장(구)",
-   "capacity": 16
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1545155",
-   "prkplceNm": "진주아파트 옆 노상주차장(구)",
-   "capacity": 53
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1545190",
-   "prkplceNm": "대신시장 노상주차장(구)",
-   "capacity": 30,
+   "prkplceNo": "PZ-SEOUL-1544111",
+   "prkplceNm": "양남사거리 앞 노상주차장(구)",
+   "capacity": 8,
    "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1544161",
+   "prkplceNm": "홍우빌딩 앞 노상주차장(구)",
+   "capacity": 9
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1544699",
+   "prkplceNm": "산업은행앞 노상주차장(구)",
+   "capacity": 11
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1544724",
+   "prkplceNm": "동아빌딩앞 노상주차장(구)",
+   "capacity": 9
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1544889",
+   "prkplceNm": "롯데캐슬앞 노상주차장(구)",
+   "capacity": 9
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1544941",
+   "prkplceNm": "한진해운 앞 노상주차장(구)",
+   "capacity": 17
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1544973",
+   "prkplceNm": "경도상가앞 노상주차장(구)",
+   "capacity": 15
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1545101",
+   "prkplceNm": "벽산디지털밸리앞 노상주차장(구)",
+   "capacity": 33,
+   "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1545145",
+   "prkplceNm": "KBS별관뒤 노상주차장(구)",
+   "capacity": 24
   },
   {
    "prkplceNo": "PZ-SEOUL-1545231",
@@ -664,153 +706,82 @@
    "capacity": 14
   },
   {
-   "prkplceNo": "PZ-SEOUL-1545353",
-   "prkplceNm": "여의도백화점 앞 노상주차장(구)",
-   "capacity": 13
-  },
-  {
    "prkplceNo": "PZ-SEOUL-1545366",
    "prkplceNm": "경호빌딩앞 노상주차장(구)",
    "capacity": 9
   },
   {
-   "prkplceNo": "PZ-SEOUL-1545399",
+   "prkplceNo": "PZ-SEOUL-1545622",
+   "prkplceNm": "태양빌딩앞 노상주차장(구)",
+   "capacity": 10
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1547071",
+   "prkplceNm": "성애병원 앞 노상주차장(구)",
+   "capacity": 16
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1547236",
+   "prkplceNm": "한강쇼핑(구)",
+   "capacity": 15
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1547873",
+   "prkplceNm": "진주아파트 옆 노상주차장(구)",
+   "capacity": 53
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1550794",
+   "prkplceNm": "KBS본관 앞 노상주차장(구)",
+   "capacity": 51
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1550837",
+   "prkplceNm": "문래동주민센터 앞 노상주차장(구)",
+   "capacity": 13,
+   "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1550943",
+   "prkplceNm": "KBS별관옆 노상주차장(구)",
+   "capacity": 18
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1557524",
+   "prkplceNm": "우림시장공영주차장(구)",
+   "capacity": 44
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1561800",
+   "prkplceNm": "국민은행앞 노상주차장(구)",
+   "capacity": 13
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1562530",
    "prkplceNm": "교보생명 앞 노상주차장(구)",
    "capacity": 26,
    "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
   },
   {
-   "prkplceNo": "PZ-SEOUL-1545408",
-   "prkplceNm": "KBS별관옆 노상주차장(구)",
+   "prkplceNo": "PZ-SEOUL-1563332",
+   "prkplceNm": "호성빌딩 앞 노상주차장(구)",
+   "capacity": 20
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1563696",
+   "prkplceNm": "교보생명 앞 노상주차장(구)",
+   "capacity": 9,
+   "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1565012",
+   "prkplceNm": "영동대로106길(구)",
+   "capacity": 19
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1566303",
+   "prkplceNm": "삼청공원앞(구)",
    "capacity": 18
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1545410",
-   "prkplceNm": "국민은행앞 노상주차장(구)",
-   "capacity": 13
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1545468",
-   "prkplceNm": "양남사거리 앞 노상주차장(구)",
-   "capacity": 8,
-   "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1545832",
-   "prkplceNm": "벽산디지털밸리앞 노상주차장(구)",
-   "capacity": 33,
-   "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1548692",
-   "prkplceNm": "경남아파트 앞 노상주차장(구)",
-   "capacity": 7,
-   "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1549619",
-   "prkplceNm": "이촌로54길(구)",
-   "capacity": 23
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1551423",
-   "prkplceNm": "신흥증권앞 노상주차장(구)",
-   "capacity": 22
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1551803",
-   "prkplceNm": "경도상가앞 노상주차장(구)",
-   "capacity": 15
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1552222",
-   "prkplceNm": "묵중안공영주차장(구)",
-   "capacity": 194,
-   "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1552993",
-   "prkplceNm": "상봉복개(구)",
-   "capacity": 62
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1552996",
-   "prkplceNm": "묵중안공영주차장(구)",
-   "capacity": 194,
-   "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1554862",
-   "prkplceNm": "중화동(구)",
-   "capacity": 11
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1554869",
-   "prkplceNm": "우림시장공영주차장(구)",
-   "capacity": 55
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1554895",
-   "prkplceNm": "나들목공영주차장(구)",
-   "capacity": 117,
-   "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1554946",
-   "prkplceNm": "동부갯 공영주차장(구)",
-   "capacity": 72
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1556710",
-   "prkplceNm": "매화공영주차장(구)",
-   "capacity": 28
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1556726",
-   "prkplceNm": "맛솜씨공영주차장(구)",
-   "capacity": 69
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1556767",
-   "prkplceNm": "주막거리공영주차장(구)",
-   "capacity": 26
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1561583",
-   "prkplceNm": "양남사거리 앞 노상주차장(구)",
-   "capacity": 8,
-   "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1561760",
-   "prkplceNm": "태양빌딩앞 노상주차장(구)",
-   "capacity": 10
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1564068",
-   "prkplceNm": "동아빌딩앞 노상주차장(구)",
-   "capacity": 9
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1564262",
-   "prkplceNm": "렉싱턴호텔뒤 노상주차장(구)",
-   "capacity": 11
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1564328",
-   "prkplceNm": "롯데캐슬앞 노상주차장(구)",
-   "capacity": 9
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1564466",
-   "prkplceNm": "연희사러가쇼핑센터앞(구)",
-   "capacity": 31
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1566024",
-   "prkplceNm": "일원동맛의거리(구)",
-   "capacity": 27,
-   "live": true
   },
   {
    "prkplceNo": "PZ-SEOUL-1566973",
@@ -818,15 +789,14 @@
    "capacity": 83
   },
   {
-   "prkplceNo": "PZ-SEOUL-1567464",
-   "prkplceNm": "거주자우선주차장(구)",
-   "capacity": 29,
-   "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
+   "prkplceNo": "PZ-SEOUL-1567512",
+   "prkplceNm": "인왕시장앞(구)",
+   "capacity": 64
   },
   {
-   "prkplceNo": "PZ-SEOUL-1567512",
-   "prkplceNm": "유진상가앞(구)",
-   "capacity": 64
+   "prkplceNo": "PZ-SEOUL-1567768",
+   "prkplceNm": "가양3동 황금내공원길(구)",
+   "capacity": 80
   },
   {
    "prkplceNo": "PZ-SEOUL-1568427",
@@ -834,21 +804,26 @@
    "capacity": 48
   },
   {
-   "prkplceNo": "PZ-SEOUL-1568620",
-   "prkplceNm": "동작갯마을(구)",
-   "capacity": 52
+   "prkplceNo": "PZ-SEOUL-1568442",
+   "prkplceNm": "청구건영아파트옆(구)",
+   "capacity": 42
   },
   {
    "prkplceNo": "PZ-SEOUL-1568792",
    "prkplceNm": "테헤란로26길(구)",
-   "capacity": 12,
+   "capacity": 9,
    "live": true
   },
   {
    "prkplceNo": "PZ-SEOUL-1568804",
    "prkplceNm": "은마아파트(구)",
-   "capacity": 59,
+   "capacity": 55,
    "live": true
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1569420",
+   "prkplceNm": "청기와 유료 주차장(구)",
+   "capacity": 84
   },
   {
    "prkplceNo": "PZ-SEOUL-1569866",
@@ -856,20 +831,10 @@
    "capacity": 38
   },
   {
-   "prkplceNo": "PZ-SEOUL-1570020",
-   "prkplceNm": "주공12단지상가뒤(구)",
-   "capacity": 22
-  },
-  {
    "prkplceNo": "PZ-SEOUL-1570038",
    "prkplceNm": "논현로131길(구)",
-   "capacity": 22,
+   "capacity": 18,
    "live": true
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1570296",
-   "prkplceNm": "인왕시장앞(구)",
-   "capacity": 64
   },
   {
    "prkplceNo": "PZ-SEOUL-1570842",
@@ -882,7 +847,7 @@
    "capacity": 26
   },
   {
-   "prkplceNo": "PZ-SEOUL-1575014",
+   "prkplceNo": "PZ-SEOUL-1574997",
    "prkplceNm": "노원세무서 앞 공영주차장(구)",
    "capacity": 28
   },
@@ -892,18 +857,8 @@
    "capacity": 8
   },
   {
-   "prkplceNo": "PZ-SEOUL-1575375",
-   "prkplceNm": "신성시장길노상공영주차장(구)",
-   "capacity": 4
-  },
-  {
    "prkplceNo": "PZ-SEOUL-1575781",
    "prkplceNm": "송림 기사식당길 공영주차장(구)",
-   "capacity": 45
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1575817",
-   "prkplceNm": "신성시장길공영노상주차장(구)",
    "capacity": 45
   },
   {
@@ -912,54 +867,59 @@
    "capacity": 9
   },
   {
-   "prkplceNo": "PZ-SEOUL-1575869",
+   "prkplceNo": "PZ-SEOUL-1575874",
    "prkplceNm": "송림기사식당길(B) 공영주차장(구)",
    "capacity": 8
   },
   {
-   "prkplceNo": "PZ-SEOUL-1577613",
+   "prkplceNo": "PZ-SEOUL-1577557",
    "prkplceNm": "정릉천변 공영주차장(구)",
    "capacity": 64
   },
   {
-   "prkplceNo": "PZ-SEOUL-1577690",
-   "prkplceNm": "정화여상 노상(구)",
-   "capacity": 74
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1577864",
-   "prkplceNm": "동서시장 식품 공영주차장(구)",
-   "capacity": 65
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1578559",
+   "prkplceNo": "PZ-SEOUL-1578563",
    "prkplceNm": "장안보성연립노상주차장(구)",
    "capacity": 12
   },
   {
-   "prkplceNo": "PZ-SEOUL-1579054",
-   "prkplceNm": "답십리 부품상가 노상(구)",
-   "capacity": 72
+   "prkplceNo": "PZ-SEOUL-1578769",
+   "prkplceNm": "이경시장 공영주차장(구)",
+   "capacity": 27
   },
   {
-   "prkplceNo": "PZ-SEOUL-1579283",
+   "prkplceNo": "PZ-SEOUL-1578957",
+   "prkplceNm": "회기역주변 공영주차장(구)",
+   "capacity": 122
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1579090",
+   "prkplceNm": "신답고가 주변(구)",
+   "capacity": 22
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1579269",
    "prkplceNm": "청계천 주변(구)",
    "capacity": 23
   },
   {
-   "prkplceNo": "PZ-SEOUL-1579310",
+   "prkplceNo": "PZ-SEOUL-1579308",
    "prkplceNm": "청계천 주변(구)",
    "capacity": 29
   },
   {
-   "prkplceNo": "PZ-SEOUL-1579343",
+   "prkplceNo": "PZ-SEOUL-1579339",
    "prkplceNm": "신일피혁주변(구)",
    "capacity": 17
   },
   {
-   "prkplceNo": "PZ-SEOUL-1579353",
+   "prkplceNo": "PZ-SEOUL-1579351",
    "prkplceNm": "삼희상가주변(구)",
    "capacity": 16
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1579458",
+   "prkplceNm": "정화여상 노상(구)",
+   "capacity": 74
   },
   {
    "prkplceNo": "PZ-SEOUL-1581248",
@@ -972,22 +932,12 @@
    "capacity": 41
   },
   {
-   "prkplceNo": "PZ-SEOUL-1583920",
-   "prkplceNm": "마포중앙도서관 공영주차장(구)",
-   "live": true
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1584204",
-   "prkplceNm": "구청사주변(구)",
-   "capacity": 74
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1584680",
+   "prkplceNo": "PZ-SEOUL-1584675",
    "prkplceNm": "평창동 460-3(구)",
    "capacity": 9
   },
   {
-   "prkplceNo": "PZ-SEOUL-1584686",
+   "prkplceNo": "PZ-SEOUL-1584687",
    "prkplceNm": "평창동(구)",
    "capacity": 10
   },
@@ -1002,12 +952,17 @@
    "live": true
   },
   {
-   "prkplceNo": "PZ-SEOUL-1597176",
-   "prkplceNm": "압구정29길 노상공영 주차장(구)",
-   "capacity": 137
+   "prkplceNo": "PZ-SEOUL-1588902",
+   "prkplceNm": "하왕십리(건물) 공영주차장(구)",
+   "live": true
   },
   {
-   "prkplceNo": "PZ-SEOUL-1629386",
+   "prkplceNo": "PZ-SEOUL-1597176",
+   "prkplceNm": "압구정로29길(구)",
+   "capacity": 130
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-1629105",
    "prkplceNm": "동서울호텔길 노상공영주차장(구)",
    "capacity": 26
   },
@@ -1018,7 +973,7 @@
    "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
   },
   {
-   "prkplceNo": "PZ-SEOUL-1671497",
+   "prkplceNo": "PZ-SEOUL-1671498",
    "prkplceNm": "국민대앞북악주차(구)",
    "capacity": 50
   },
@@ -1026,11 +981,6 @@
    "prkplceNo": "PZ-SEOUL-1676963",
    "prkplceNm": "비석거리(구)",
    "capacity": 29
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-1682217",
-   "prkplceNm": "문정골길 노상 공영주차장(구)",
-   "capacity": 68
   },
   {
    "prkplceNo": "PZ-SEOUL-1684764",
@@ -1064,6 +1014,11 @@
    "live": true
   },
   {
+   "prkplceNo": "PZ-SEOUL-172144",
+   "prkplceNm": "강변(건물) 공영주차장(구)",
+   "live": true
+  },
+  {
    "prkplceNo": "PZ-SEOUL-172149",
    "prkplceNm": "용답동(건물) 공영주차장(구)",
    "live": true
@@ -1077,6 +1032,11 @@
    "prkplceNo": "PZ-SEOUL-172297",
    "prkplceNm": "청량리동 공영주차장(구)",
    "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-172594",
+   "prkplceNm": "교통광장 공영주차장(구)",
+   "live": true
   },
   {
    "prkplceNo": "PZ-SEOUL-172912",
@@ -1094,23 +1054,8 @@
    "live": true
   },
   {
-   "prkplceNo": "PZ-SEOUL-173246",
-   "prkplceNm": "도림초교공영(구)",
-   "live": true
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-173389",
-   "prkplceNm": "구룡산제2호(구)",
-   "live": true
-  },
-  {
    "prkplceNo": "PZ-SEOUL-173468",
    "prkplceNm": "개포동공원 공영주차장(구)",
-   "live": true
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-173474",
-   "prkplceNm": "구룡산제1호(구)",
    "live": true
   },
   {
@@ -1125,7 +1070,7 @@
   },
   {
    "prkplceNo": "PZ-SEOUL-1910185",
-   "prkplceNm": "영동대로86길노상(구)",
+   "prkplceNm": "영동대로86길(구)",
    "capacity": 16
   },
   {
@@ -1164,19 +1109,34 @@
    "capacity": 16
   },
   {
+   "prkplceNo": "PZ-SEOUL-2882454",
+   "prkplceNm": "주공3단지상가주변(구)",
+   "capacity": 32
+  },
+  {
    "prkplceNo": "PZ-SEOUL-2884317",
    "prkplceNm": "중곡복개천 공영주차장(B)(구)",
    "capacity": 45
   },
   {
-   "prkplceNo": "PZ-SEOUL-2884318",
-   "prkplceNm": "중곡복개천 공영주차장(B)(구)",
-   "capacity": 55
-  },
-  {
    "prkplceNo": "PZ-SEOUL-2888526",
    "prkplceNm": "신성시장길공영노상주차장(구)",
    "capacity": 8
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-2910518",
+   "prkplceNm": "중화제2공영주차장(구)",
+   "live": true
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-2912052",
+   "prkplceNm": "홍제견인보관소(구)",
+   "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-2916491",
+   "prkplceNm": "중랑초등학교 공영주차장(구)",
+   "live": true
   },
   {
    "prkplceNo": "PZ-SEOUL-2919760",
@@ -1186,6 +1146,11 @@
   {
    "prkplceNo": "PZ-SEOUL-2921565",
    "prkplceNm": "동작주차공원공영주차장(구)",
+   "live": true
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-2922286",
+   "prkplceNm": "중화제3공영주차장(구)",
    "live": true
   },
   {
@@ -1209,13 +1174,29 @@
    "capacity": 10
   },
   {
+   "prkplceNo": "PZ-SEOUL-2937235",
+   "prkplceNm": "중화제4공영주차장(구)",
+   "live": true
+  },
+  {
    "prkplceNo": "PZ-SEOUL-2948543",
    "prkplceNm": "대신시장앞(구)",
    "capacity": 23
   },
   {
+   "prkplceNo": "PZ-SEOUL-2951102",
+   "prkplceNm": "중곡복개천 공영주차장(구)",
+   "capacity": 55
+  },
+  {
    "prkplceNo": "PZ-SEOUL-2951385",
    "prkplceNm": "쌍문2동 5공영주차장(구)",
+   "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-2954227",
+   "prkplceNm": "도림고가 노상주차장(구)",
+   "capacity": 46,
    "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
   },
   {
@@ -1241,6 +1222,12 @@
    "live": true
   },
   {
+   "prkplceNo": "PZ-SEOUL-2989102",
+   "prkplceNm": "한서 공영주차장(구)",
+   "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다",
+   "live": true
+  },
+  {
    "prkplceNo": "PZ-SEOUL-2989489",
    "prkplceNm": "망원노외주차장(구)",
    "live": true
@@ -1249,6 +1236,11 @@
    "prkplceNo": "PZ-SEOUL-2990365",
    "prkplceNm": "동교노상공영주차장(구)",
    "capacity": 51
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-2991019",
+   "prkplceNm": "어울림소공원 공영주차장(구)",
+   "live": true
   },
   {
    "prkplceNo": "PZ-SEOUL-2992242",
@@ -1318,6 +1310,16 @@
    "live": true
   },
   {
+   "prkplceNo": "PZ-SEOUL-3027305",
+   "prkplceNm": "불암산 공영주차장(구)",
+   "live": true
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-3027542",
+   "prkplceNm": "합정노상공영주차장(구)",
+   "capacity": 32
+  },
+  {
    "prkplceNo": "PZ-SEOUL-3037602",
    "prkplceNm": "신성시장 노상(구)",
    "capacity": 2
@@ -1333,18 +1335,23 @@
    "live": true
   },
   {
+   "prkplceNo": "PZ-SEOUL-3056724",
+   "prkplceNm": "효자 공영주차장(구)",
+   "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
+  },
+  {
    "prkplceNo": "PZ-SEOUL-3060488",
    "prkplceNm": "신촌노상 공영주차장(구)",
    "capacity": 16
   },
   {
-   "prkplceNo": "PZ-SEOUL-3069146",
-   "prkplceNm": "비봉(구)",
-   "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
+   "prkplceNo": "PZ-SEOUL-3061330",
+   "prkplceNm": "경동고 공영주차장(구)",
+   "live": true
   },
   {
-   "prkplceNo": "PZ-SEOUL-3071313",
-   "prkplceNm": "가재울 공영주차장(구)",
+   "prkplceNo": "PZ-SEOUL-3069146",
+   "prkplceNm": "비봉(구)",
    "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
   },
   {
@@ -1384,6 +1391,11 @@
    "live": true
   },
   {
+   "prkplceNo": "PZ-SEOUL-3088583",
+   "prkplceNm": "당인노상공영주차장(구)",
+   "capacity": 27
+  },
+  {
    "prkplceNo": "PZ-SEOUL-3090814",
    "prkplceNm": "부군당길 공영주차장(구)",
    "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다",
@@ -1415,11 +1427,6 @@
    "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
   },
   {
-   "prkplceNo": "PZ-SEOUL-3102265",
-   "prkplceNm": "송림기사식당길(B) 공영주차장(구)",
-   "capacity": 44
-  },
-  {
    "prkplceNo": "PZ-SEOUL-3103348",
    "prkplceNm": "여의도공원앞(구)",
    "capacity": 46
@@ -1445,14 +1452,15 @@
    "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
   },
   {
+   "prkplceNo": "PZ-SEOUL-3116236",
+   "prkplceNm": "회기동 공영주차장(구)",
+   "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다",
+   "live": true
+  },
+  {
    "prkplceNo": "PZ-SEOUL-3120693",
    "prkplceNm": "장안공원 공영주차장(구)",
    "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-3121494",
-   "prkplceNm": "용강노상공영주차장(구)",
-   "capacity": 63
   },
   {
    "prkplceNo": "PZ-SEOUL-3122125",
@@ -1466,7 +1474,7 @@
   },
   {
    "prkplceNo": "PZ-SEOUL-3125234",
-   "prkplceNm": "산업은행앞(구)",
+   "prkplceNm": "신흥증권앞 노상주차장(구)",
    "capacity": 22
   },
   {
@@ -1476,9 +1484,19 @@
    "live": true
   },
   {
+   "prkplceNo": "PZ-SEOUL-3133245",
+   "prkplceNm": "회기역 주변 노상공영주차장(구)",
+   "capacity": 29
+  },
+  {
    "prkplceNo": "PZ-SEOUL-3137006",
    "prkplceNm": "용강노상공영주차장(구)",
    "capacity": 10
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-3139314",
+   "prkplceNm": "회기역 주변 노상공영주차장(구)",
+   "capacity": 18
   },
   {
    "prkplceNo": "PZ-SEOUL-3143628",
@@ -1491,13 +1509,19 @@
    "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
   },
   {
+   "prkplceNo": "PZ-SEOUL-3145591",
+   "prkplceNm": "휘경마을 공영주차장(구)",
+   "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다",
+   "live": true
+  },
+  {
    "prkplceNo": "PZ-SEOUL-3145739",
    "prkplceNm": "용강노상공영주차장(구)",
    "capacity": 3
   },
   {
    "prkplceNo": "PZ-SEOUL-3146380",
-   "prkplceNm": "송림 기사식당길 공영주차장(구)",
+   "prkplceNm": "송림기사식당길(B) 공영주차장(구)",
    "capacity": 44
   },
   {
@@ -1511,14 +1535,9 @@
    "capacity": 14
   },
   {
-   "prkplceNo": "PZ-SEOUL-3170705",
-   "prkplceNm": "상왕십리동12-49 노상주차장(구)",
-   "capacity": 3
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-3170708",
-   "prkplceNm": "상왕십리동 12-46 노상주차장(구)",
-   "capacity": 5
+   "prkplceNo": "PZ-SEOUL-3166748",
+   "prkplceNm": "구산동 마을공원 지하 공동주차장(구)",
+   "live": true
   },
   {
    "prkplceNo": "PZ-SEOUL-3172084",
@@ -1526,14 +1545,14 @@
    "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
   },
   {
+   "prkplceNo": "PZ-SEOUL-3177445",
+   "prkplceNm": "舊MBC뒤(구)",
+   "capacity": 79
+  },
+  {
    "prkplceNo": "PZ-SEOUL-3181539",
    "prkplceNm": "중곡복개천 공영주차장(구)",
    "capacity": 16
-  },
-  {
-   "prkplceNo": "PZ-SEOUL-3181822",
-   "prkplceNm": "중곡복개천 공영주차장(B)(구)",
-   "capacity": 17
   },
   {
    "prkplceNo": "PZ-SEOUL-3194876",
@@ -1566,8 +1585,18 @@
    "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
   },
   {
-   "prkplceNo": "PZ-SEOUL-3204497",
-   "prkplceNm": "성동고등학교 공영주차장(구)",
+   "prkplceNo": "PZ-SEOUL-3210884",
+   "prkplceNm": "전자상가4 공영주차장(구)",
+   "live": true
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-3210904",
+   "prkplceNm": "전자상가1 공영주차장(구)",
+   "live": true
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-3210905",
+   "prkplceNm": "전자상가3 공영주차장(구)",
    "live": true
   },
   {
@@ -1616,6 +1645,31 @@
    "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
   },
   {
+   "prkplceNo": "PZ-SEOUL-3247191",
+   "prkplceNm": "망우역사문화공원 제2공영주차장(구)",
+   "live": true
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-3247193",
+   "prkplceNm": "중랑캠핑숲 제1공영주차장(구)",
+   "live": true
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-3247194",
+   "prkplceNm": "중랑캠핑숲 제2공영주차장(구)",
+   "live": true
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-3247266",
+   "prkplceNm": "아현시민 공영주차장(구)",
+   "live": true
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-3247267",
+   "prkplceNm": "연남동 공영주차장(구)",
+   "live": true
+  },
+  {
    "prkplceNo": "PZ-SEOUL-3247309",
    "prkplceNm": "강남세곡체육공원(구)",
    "live": true
@@ -1641,9 +1695,41 @@
    "capacity": 37
   },
   {
+   "prkplceNo": "PZ-SEOUL-3249084",
+   "prkplceNm": "행당동 공영주차장(구)",
+   "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
+  },
+  {
    "prkplceNo": "PZ-SEOUL-3249086",
    "prkplceNm": "전농1동 공영주차장(구)",
-   "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
+   "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다",
+   "live": true
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-3249120",
+   "prkplceNm": "서초3동 열린문화센터(구)",
+   "live": true
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-3249129",
+   "prkplceNm": "일원동맛의거리(구)",
+   "capacity": 39
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-3249144",
+   "prkplceNm": "한티역 노상공영주차장(구)",
+   "capacity": 29
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-3249147",
+   "prkplceNm": "한티역 노상공영주차장(구)",
+   "capacity": 29
+  },
+  {
+   "prkplceNo": "PZ-SEOUL-3249165",
+   "prkplceNm": "신사역 노상공영주차장(구)",
+   "capacity": 29,
+   "live": true
   },
   {
    "prkplceNo": "PZ-SEOUL-74588",
@@ -1652,7 +1738,7 @@
    "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"
   },
   {
-   "prkplceNo": "PZ-SEOUL-75432",
+   "prkplceNo": "PZ-SEOUL-75168",
    "prkplceNm": "아카데미 노상공영(구)",
    "capacity": 63,
    "extraNote": "거주자 배정 구획이 있어 방문자가 댈 자리가 적을 수 있습니다"

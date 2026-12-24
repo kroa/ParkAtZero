@@ -16,6 +16,8 @@ export interface Landmark extends LatLng {
 export const LANDMARKS: Landmark[] = [
   { name: '서울시청', aliases: ['시청', '덕수궁'], region: '서울 중구', lat: 37.5663, lng: 126.9779, zoom: 15 },
   { name: '광화문', aliases: ['경복궁', '세종대로'], region: '서울 종로구', lat: 37.5759, lng: 126.9769, zoom: 15 },
+  // 좌표: 카카오 장소 검색 '통인시장'(자하문로15길 18), 2026-12-23 확인
+  { name: '통인시장', aliases: ['서촌', '통인동', '효자동'], region: '서울 종로구', lat: 37.5808, lng: 126.9699, zoom: 16 },
   { name: '강남역', aliases: ['강남'], region: '서울 강남구', lat: 37.4979, lng: 127.0276, zoom: 15 },
   { name: '삼성역', aliases: ['코엑스', '무역센터'], region: '서울 강남구', lat: 37.5088, lng: 127.0631, zoom: 15 },
   { name: '홍대입구역', aliases: ['홍대', '연남동'], region: '서울 마포구', lat: 37.5572, lng: 126.9245, zoom: 15 },
