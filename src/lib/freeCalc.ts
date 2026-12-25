@@ -83,6 +83,7 @@ export function computeCost(fee: ParkingFee, minutes: number): { cost: number | 
 /** 요금 체계를 사람이 읽는 한 줄로. */
 export function describeFee(p: Parking): string {
   if (p.chargeType === '무료') return '무료'
+  if (p.needsCheck) return '관리기관 확인 필요'
   const { basicTime, basicCharge, addTime, addCharge, dayTicket } = p.fee
   const parts: string[] = []
   if (basicTime > 0) parts.push('기본 ' + formatDurationShort(basicTime) + ' ' + formatMoney(basicCharge))
@@ -297,7 +298,11 @@ export function evaluate({ parking, visitStart, durationMin }: EvaluateInput): E
   const chargeable = Math.max(0, openMinutes - freeInOpen)
 
   const isDeclaredFree = parking.chargeType === '무료'
-  const priced = isDeclaredFree ? { cost: 0, estimated: false } : computeCost(parking.fee, chargeable)
+  const priced = parking.needsCheck
+    ? { cost: null, estimated: true }
+    : isDeclaredFree
+      ? { cost: 0, estimated: false }
+      : computeCost(parking.fee, chargeable)
 
   const reasons: string[] = []
   let status: ParkingStatus
@@ -308,7 +313,12 @@ export function evaluate({ parking, visitStart, durationMin }: EvaluateInput): E
   const coveredByRules = openMinutes > 0 && nonGraceInOpen >= openMinutes - 0.5
 
   // ── 상태 결정 ────────────────────────────────────────────────
-  if (openMinutes === 0) {
+  if (parking.needsCheck) {
+    status = 'unknown'
+    headline = parking.tel ? '관리기관 확인 필요 — ' + parking.tel + ' 문의' : '관리기관 확인 필요'
+    reasons.push('요금을 받는 시간을 공식 안내에서 확인하지 못했습니다.')
+    reasons.push('무료라는 뜻이 아닙니다.')
+  } else if (openMinutes === 0) {
     const range = parking.hours[dayType]
     const hoursLabel = range
       ? formatMinuteOfDay(range.open) + '~' + formatMinuteOfDay(range.close) + ' 운영'
@@ -460,7 +470,7 @@ export function evaluate({ parking, visitStart, durationMin }: EvaluateInput): E
 
   return {
     status,
-    badge: restriction ?? pickBadge(status),
+    badge: restriction ?? (parking.needsCheck ? '확인 필요' : pickBadge(status)),
     headline,
     totalMinutes: duration,
     freeMinutes,

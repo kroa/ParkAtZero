@@ -188,6 +188,7 @@ export function normalizeParking(row: Raw, index: number): Parking | null {
      * 격자 파일이 쓸데없이 커진다.
      */
     live: pick(row, FIELD.live) === true ? true : undefined,
+    needsCheck: row.pzNeedsCheck === true ? true : undefined,
     chargeType,
     operDay: str(pick(row, FIELD.operDay)) || undefined,
     hours: { weekday, saturday, holiday },

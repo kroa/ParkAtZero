@@ -284,6 +284,31 @@ async function main() {
     )
   }
 
+  /*
+   * 관리기관 공식 안내로 확인한 보정. 보완 파일을 합친 <뒤에> 적용해야 대상이 다 있다.
+   * 적용 건수가 모자라면 원본의 이름·관리번호가 바뀐 것이므로 경고한다.
+   */
+  const RECORD_FIXES = path.join('src', 'data', 'record-fixes.json')
+  if (existsSync(RECORD_FIXES)) {
+    const { rows: fixes = [] } = JSON.parse(await readFile(RECORD_FIXES, 'utf-8'))
+    const keyOf = (r) => [r.prkplceNo, r.prkplceNm, r.institutionNm].map((v) => String(v ?? '').trim()).join('|')
+    const byKey = new Map(fixes.map((f) => [keyOf(f), f]))
+    const done = new Set()
+    for (const r of rows) {
+      const key = keyOf(r)
+      const fix = byKey.get(key)
+      if (!fix) continue
+      if (fix.removeNote) r.spcmnt = String(r.spcmnt ?? '').replace(fix.removeNote, '').trim()
+      if (fix.addNote) r.spcmnt = [r.spcmnt, fix.addNote].filter(Boolean).join(' / ')
+      Object.assign(r, fix.set)
+      done.add(key)
+    }
+    console.log('공식 확인 보정: ' + done.size + '/' + fixes.length + '건')
+    if (done.size < fixes.length) {
+      console.warn('  ! 적용되지 않은 보정: ' + fixes.filter((f) => !done.has(keyOf(f))).map((f) => f.prkplceNm).join(', '))
+    }
+  }
+
   const cells = new Map()
   let dropped = 0
   let referenceDate = ''

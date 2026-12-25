@@ -2459,3 +2459,27 @@ test.describe('대상 감면 문구', () => {
     for (const labels of out.누구나) expect(labels).toEqual(['최초 30분 무료'])
   })
 })
+
+test.describe('공식 확인 보정', () => {
+  test('확인이 필요한 곳은 어느 시간에도 무료나 요금을 단정하지 않는다', async ({ page }) => {
+    await gotoApp(page)
+    await expect.poll(() => page.evaluate(() => Boolean(window.__parkatzero))).toBe(true)
+
+    const out = await page.evaluate(() => {
+      const bridge = window.__parkatzero!
+      const p = bridge.normalize(
+        {
+          prkplceNm: 'T', latitude: '33.4', longitude: '126.9', parkingchrgeInfo: '혼합', pzNeedsCheck: true,
+          spcmnt: '토요일+공휴일 무료개방', basicTime: '30', basicCharge: '0', addUnitTime: '15', addUnitCharge: '500',
+        },
+        0,
+      )!
+      return ['2026-09-16T14:00:00+09:00', '2026-09-19T14:00:00+09:00'].map((iso) => {
+        const e = bridge.evaluate(p, iso, 60) as { status: string; cost: number | null }
+        return { status: e.status, cost: e.cost }
+      })
+    })
+
+    for (const r of out) expect(r).toEqual({ status: 'unknown', cost: null })
+  })
+})

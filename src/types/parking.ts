@@ -75,6 +75,8 @@ export interface Parking {
    * 화면에 보이는 곳만 /api/live 로 그때그때 물어본다.
    */
   live?: boolean
+  /** 요금·운영시간을 공식 안내로 확인하지 못해 무료로도 요금으로도 단정하지 않는 곳 */
+  needsCheck?: boolean
   tel?: string
   /**
    * 이 레코드가 표준데이터가 아니라 보완표(data/supplements.json)에서 온 경우의 확인 출처.

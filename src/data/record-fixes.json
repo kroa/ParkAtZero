@@ -1,0 +1,265 @@
+{
+ "_comment": [
+  "이미 있는 레코드를 관리기관 공식 안내에 맞게 고치는 보정표. scripts/split-snapshot.mjs 가 보완 파일을 합친 뒤에 적용한다.",
+  "관리번호는 전국에서 겹치므로 관리번호·주차장명·기관명이 모두 같아야 적용한다. 모든 행에 pzSource 와 pzVerifiedOn 을 남긴다.",
+  "removeNote 는 특기사항에서 지울 틀린 문구, addNote 는 덧붙일 문구, set 은 덮어쓸 칸이다."
+ ],
+ "rows": [
+  {
+   "prkplceNo": "406-2-000002",
+   "prkplceNm": "보목 노외 1 공영주차장",
+   "institutionNm": "제주특별자치도 서귀포시 교통행정과",
+   "pzSource": "https://parking.seogwipo.go.kr/parking/search",
+   "pzVerifiedOn": "2026-12-25",
+   "addNote": "토요일+공휴일 무료개방"
+  },
+  {
+   "prkplceNo": "406-2-000005",
+   "prkplceNm": "아랑조을거리 공영주차장",
+   "institutionNm": "제주특별자치도 서귀포시 교통행정과",
+   "pzSource": "https://parking.seogwipo.go.kr/parking/search",
+   "pzVerifiedOn": "2026-12-25",
+   "addNote": "토요일+공휴일 무료개방"
+  },
+  {
+   "prkplceNo": "406-2-000006",
+   "prkplceNm": "동홍1공영주차빌딩",
+   "institutionNm": "제주특별자치도 서귀포시 교통행정과",
+   "pzSource": "https://parking.seogwipo.go.kr/parking/search",
+   "pzVerifiedOn": "2026-12-25",
+   "addNote": "토요일+공휴일 무료개방"
+  },
+  {
+   "prkplceNo": "406-2-000016",
+   "prkplceNm": "대정하모 공영노외2주차장",
+   "institutionNm": "제주특별자치도 서귀포시 교통행정과",
+   "pzSource": "https://parking.seogwipo.go.kr/parking/search",
+   "pzVerifiedOn": "2026-12-25",
+   "addNote": "토요일+공휴일 무료개방"
+  },
+  {
+   "prkplceNo": "406-2-000020",
+   "prkplceNm": "대정하모 공영노외3주차장",
+   "institutionNm": "제주특별자치도 서귀포시 교통행정과",
+   "pzSource": "https://parking.seogwipo.go.kr/parking/search",
+   "pzVerifiedOn": "2026-12-25",
+   "addNote": "토요일+공휴일 무료개방"
+  },
+  {
+   "prkplceNo": "406-2-000025",
+   "prkplceNm": "중앙로터리공영주차빌딩",
+   "institutionNm": "제주특별자치도 서귀포시 교통행정과",
+   "pzSource": "https://parking.seogwipo.go.kr/parking/search",
+   "pzVerifiedOn": "2026-12-25",
+   "addNote": "토요일+공휴일 무료개방"
+  },
+  {
+   "prkplceNo": "406-2-000035",
+   "prkplceNm": "쇠소깍 공영주차장",
+   "institutionNm": "제주특별자치도 서귀포시 교통행정과+하효마을회",
+   "pzSource": "https://parking.seogwipo.go.kr/parking/search",
+   "pzVerifiedOn": "2026-12-25",
+   "addNote": "토요일+공휴일 무료개방"
+  },
+  {
+   "prkplceNo": "406-2-000037",
+   "prkplceNm": "천지공영주차빌딩(공작물)",
+   "institutionNm": "제주특별자치도 서귀포시 교통행정과",
+   "pzSource": "https://parking.seogwipo.go.kr/parking/search",
+   "pzVerifiedOn": "2026-12-25",
+   "addNote": "토요일+공휴일 무료개방"
+  },
+  {
+   "prkplceNo": "406-2-000040",
+   "prkplceNm": "동광육거리 공영주차장",
+   "institutionNm": "제주특별자치도 서귀포시 교통행정과",
+   "pzSource": "https://parking.seogwipo.go.kr/parking/search",
+   "pzVerifiedOn": "2026-12-25",
+   "addNote": "토요일+공휴일 무료개방"
+  },
+  {
+   "prkplceNo": "406-2-000043",
+   "prkplceNm": "성산고성 공영노외1주차장",
+   "institutionNm": "제주특별자치도 서귀포시 교통행정과",
+   "pzSource": "https://parking.seogwipo.go.kr/parking/search",
+   "pzVerifiedOn": "2026-12-25",
+   "addNote": "토요일+공휴일 무료개방"
+  },
+  {
+   "prkplceNo": "406-2-000045",
+   "prkplceNm": "동홍2공영주차빌딩",
+   "institutionNm": "제주특별자치도 서귀포시 교통행정과",
+   "pzSource": "https://parking.seogwipo.go.kr/parking/search",
+   "pzVerifiedOn": "2026-12-25",
+   "addNote": "토요일+공휴일 무료개방"
+  },
+  {
+   "prkplceNo": "406-2-000052",
+   "prkplceNm": "홍로공영주차빌딩",
+   "institutionNm": "제주특별자치도 서귀포시 교통행정과",
+   "pzSource": "https://parking.seogwipo.go.kr/parking/search",
+   "pzVerifiedOn": "2026-12-25",
+   "addNote": "토요일+공휴일 무료개방"
+  },
+  {
+   "prkplceNo": "406-2-000053",
+   "prkplceNm": "표선공영주차빌딩",
+   "institutionNm": "표선면행정복지센터",
+   "pzSource": "https://parking.seogwipo.go.kr/parking/search",
+   "pzVerifiedOn": "2026-12-25",
+   "addNote": "토요일+공휴일 무료개방"
+  },
+  {
+   "prkplceNo": "406-2-000054",
+   "prkplceNm": "정방공영주차빌딩",
+   "institutionNm": "제주특별자치도 서귀포시 교통행정과",
+   "pzSource": "https://parking.seogwipo.go.kr/parking/search",
+   "pzVerifiedOn": "2026-12-25",
+   "addNote": "토요일+공휴일 무료개방"
+  },
+  {
+   "prkplceNo": "406-2-000056",
+   "prkplceNm": "자구리 공영주차장",
+   "institutionNm": "제주특별자치도 서귀포시 교통행정과",
+   "pzSource": "https://parking.seogwipo.go.kr/parking/search",
+   "pzVerifiedOn": "2026-12-25",
+   "addNote": "토요일+공휴일 무료개방"
+  },
+  {
+   "prkplceNo": "406-2-000058",
+   "prkplceNm": "서홍공영노외1주차장(서홍동주민센터 북서측)",
+   "institutionNm": "제주특별자치도 서귀포시 교통행정과",
+   "pzSource": "https://parking.seogwipo.go.kr/parking/search",
+   "pzVerifiedOn": "2026-12-25",
+   "addNote": "토요일+공휴일 무료개방"
+  },
+  {
+   "prkplceNo": "406-2-000063",
+   "prkplceNm": "동홍 공영노외1주차장",
+   "institutionNm": "제주특별자치도 서귀포시 교통행정과",
+   "pzSource": "https://parking.seogwipo.go.kr/parking/search",
+   "pzVerifiedOn": "2026-12-25",
+   "addNote": "토요일+공휴일 무료개방"
+  },
+  {
+   "prkplceNo": "406-2-000064",
+   "prkplceNm": "동홍 공영노외2주차장",
+   "institutionNm": "제주특별자치도 서귀포시 교통행정과",
+   "pzSource": "https://parking.seogwipo.go.kr/parking/search",
+   "pzVerifiedOn": "2026-12-25",
+   "addNote": "토요일+공휴일 무료개방"
+  },
+  {
+   "prkplceNo": "406-2-000082",
+   "prkplceNm": "중앙 공영노외1주차장",
+   "institutionNm": "제주특별자치도 서귀포시 교통행정과",
+   "pzSource": "https://parking.seogwipo.go.kr/parking/search",
+   "pzVerifiedOn": "2026-12-25",
+   "addNote": "토요일+공휴일 무료개방"
+  },
+  {
+   "prkplceNo": "406-2-000085",
+   "prkplceNm": "남원 비안동 공영주차장",
+   "institutionNm": "제주특별자치도 서귀포시 교통행정과",
+   "pzSource": "https://parking.seogwipo.go.kr/parking/search",
+   "pzVerifiedOn": "2026-12-25",
+   "addNote": "토요일+공휴일 무료개방"
+  },
+  {
+   "prkplceNo": "406-2-000090",
+   "prkplceNm": "대정하모 공영노외4주차장",
+   "institutionNm": "제주특별자치도 서귀포시 교통행정과",
+   "pzSource": "https://parking.seogwipo.go.kr/parking/search",
+   "pzVerifiedOn": "2026-12-25",
+   "addNote": "토요일+공휴일 무료개방"
+  },
+  {
+   "prkplceNo": "406-2-000102",
+   "prkplceNm": "대정상모 공영노외1주차장",
+   "institutionNm": "제주특별자치도 서귀포시 교통행정과",
+   "pzSource": "https://parking.seogwipo.go.kr/parking/search",
+   "pzVerifiedOn": "2026-12-25",
+   "addNote": "토요일+공휴일 무료개방"
+  },
+  {
+   "prkplceNo": "406-2-000106",
+   "prkplceNm": "안덕 대평 공영주차장",
+   "institutionNm": "제주특별자치도 서귀포시 교통행정과",
+   "pzSource": "https://parking.seogwipo.go.kr/parking/search",
+   "pzVerifiedOn": "2026-12-25",
+   "addNote": "토요일+공휴일 무료개방"
+  },
+  {
+   "prkplceNo": "406-2-000107",
+   "prkplceNm": "솔동산공영주차장",
+   "institutionNm": "제주특별자치도 서귀포시 교통행정과",
+   "pzSource": "https://parking.seogwipo.go.kr/parking/search",
+   "pzVerifiedOn": "2026-12-25",
+   "addNote": "토요일+공휴일 무료개방"
+  },
+  {
+   "prkplceNo": "406-2-000108",
+   "prkplceNm": "정방 노외공영주차장",
+   "institutionNm": "제주특별자치도 서귀포시 교통행정과",
+   "pzSource": "https://parking.seogwipo.go.kr/parking/search",
+   "pzVerifiedOn": "2026-12-25",
+   "addNote": "토요일+공휴일 무료개방"
+  },
+  {
+   "prkplceNo": "406-2-000111",
+   "prkplceNm": "서홍 공영주차장",
+   "institutionNm": "제주특별자치도 서귀포시 교통행정과",
+   "pzSource": "https://parking.seogwipo.go.kr/parking/search",
+   "pzVerifiedOn": "2026-12-25",
+   "addNote": "토요일+공휴일 무료개방"
+  },
+  {
+   "prkplceNo": "406-2-000042",
+   "prkplceNm": "중앙공영주차빌딩(공작물)",
+   "institutionNm": "제주특별자치도 서귀포시 교통행정과",
+   "pzSource": "https://parking.seogwipo.go.kr/parking/search",
+   "pzVerifiedOn": "2026-12-25",
+   "removeNote": "유료운영시간(평일 09:00 ~ 18:00) 이외는 무료",
+   "addNote": "매일 09:00~20:00 유료(연중무휴)",
+   "set": {
+    "dayCmmtkt": "10000"
+   }
+  },
+  {
+   "prkplceNo": "406-2-000014",
+   "prkplceNm": "매일올레시장 공영주차빌딩",
+   "institutionNm": "제주특별자치도 서귀포시 교통행정과+매일올레조합",
+   "pzSource": "https://parking.seogwipo.go.kr/parking/search",
+   "pzVerifiedOn": "2026-12-25",
+   "removeNote": "유료운영시간(평일 09:00 ~ 18:00) 이외는 무료",
+   "addNote": "24시간 유료(연중무휴)",
+   "set": {
+    "dayCmmtkt": "10000"
+   }
+  },
+  {
+   "prkplceNo": "406-2-000047",
+   "prkplceNm": "성산포항 공영주차장(지평식. 대형주차장 포함)",
+   "institutionNm": "제주특별자치도 서귀포시 해양수산과+성산리마을회",
+   "pzSource": "https://parking.seogwipo.go.kr/parking/search",
+   "pzVerifiedOn": "2026-12-25",
+   "removeNote": "유료운영시간(평일 09:00 ~ 18:00) 이외는 무료",
+   "set": {
+    "pzNeedsCheck": true,
+    "phoneNumber": "064-760-3107"
+   }
+  },
+  {
+   "prkplceNo": "406-2-000075",
+   "prkplceNm": "섭지코지 주차장",
+   "institutionNm": "성산읍행정복지센터+신양리마을회",
+   "pzSource": "https://parking.seogwipo.go.kr/parking/search",
+   "pzVerifiedOn": "2026-12-25",
+   "removeNote": "유료운영시간(평일 09:00 ~ 18:00) 이외는 무료",
+   "set": {
+    "pzNeedsCheck": true,
+    "phoneNumber": "064-760-3107"
+   }
+  }
+ ]
+}

@@ -408,6 +408,8 @@ export function extractFreeRules(p: Parking): FreeRule[] {
   if (p.chargeType === '무료') {
     rules.push({ kind: 'always', label: '무료 주차장' })
   }
+  // 확인이 필요한 곳은 특기사항이나 요금표에서 무료를 끌어내지 않는다.
+  if (p.needsCheck) return rules
 
   const { basicTime, basicCharge, addCharge } = p.fee
   // 유료로 등록됐는데 금액이 비어 있는 것을 '요금 0원'으로 승격하면 안 된다.
