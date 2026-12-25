@@ -11,7 +11,7 @@ import {
   X,
   Tag,
 } from 'lucide-react'
-import type { OperRange } from '@/types/parking'
+import type { OperRange, Parking } from '@/types/parking'
 import type { ResultItem } from '@/lib/query'
 import { cn } from '@/lib/cn'
 import { formatDistance } from '@/lib/geo'
@@ -35,6 +35,14 @@ function rangeLabel(range: OperRange | null): string {
   return formatMinuteOfDay(range.open) + ' ~ ' + formatMinuteOfDay(range.close)
 }
 
+/** 일요일과 공휴일이 다르게 운영되는 곳은 '미운영'이나 시간 하나로 뭉뚱그리지 않는다. */
+function holidayLabel(p: Parking): string {
+  const range = p.hours.holiday
+  if (!range && (p.sunday === 'check' || p.publicHoliday === 'check')) return '확인 필요'
+  if (p.publicHoliday === 'closed') return '일요일 ' + rangeLabel(range) + ' · 공휴일 미운영'
+  return rangeLabel(range)
+}
+
 export function DetailPanel({ item, isSample, onClose, className }: Props) {
   const { parking, evaluation, distanceKm } = item
   const style = statusStyle(evaluation.status)
@@ -42,8 +50,14 @@ export function DetailPanel({ item, isSample, onClose, className }: Props) {
   // 조건부 혜택 원문. 요금에는 반영하지 않고 그대로 옮겨 보여 준다.
   const perks = evaluation.targetedRules.map((r) => r.label)
 
-  const costLabel =
-    evaluation.cost === null ? '계산 불가' : evaluation.cost === 0 ? '0원' : formatMoney(evaluation.cost)
+  const closed = evaluation.status === 'closed'
+  const costLabel = closed
+    ? '—'
+    : evaluation.cost === null
+      ? '계산 불가'
+      : evaluation.cost === 0
+        ? '0원'
+        : formatMoney(evaluation.cost)
 
   return (
     <motion.section
@@ -90,7 +104,7 @@ export function DetailPanel({ item, isSample, onClose, className }: Props) {
               data-testid="detail-cost"
               className={cn(
                 'tnum mt-1 text-[30px] font-extrabold leading-none tracking-[-0.03em]',
-                evaluation.cost === 0 ? 'text-free-600 dark:text-free-400' : 'text-ink',
+                evaluation.cost === 0 && !closed ? 'text-free-600 dark:text-free-400' : 'text-ink',
               )}
             >
               {costLabel}
@@ -168,7 +182,7 @@ export function DetailPanel({ item, isSample, onClose, className }: Props) {
                 <span key={k} className="flex gap-2">
                   <span className="w-10 shrink-0 text-ink-mute">{DAY_TYPE_LABEL[k]}</span>
                   <span className={cn(evaluation.dayType === k && 'font-bold text-ink')}>
-                    {rangeLabel(parking.hours[k])}
+                    {k === 'holiday' ? holidayLabel(parking) : rangeLabel(parking.hours[k])}
                   </span>
                 </span>
               ))}

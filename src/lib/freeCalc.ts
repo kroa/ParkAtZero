@@ -1,4 +1,5 @@
 import type { DayType, Evaluation, FreeRule, Parking, ParkingFee, ParkingStatus } from '@/types/parking'
+import { isPublicHoliday } from './holidays'
 import {
   findContaining,
   intersectAll,
@@ -117,6 +118,16 @@ function dayTypeForOffset(visitStart: Date, offset: number): DayType {
   return getDayType(d)
 }
 
+/** 그날이 일요일·공휴일이면 따로 정해 둔 운영을 준다. */
+function specialDay(p: Parking, visitStart: Date, offset: number): 'free' | 'closed' | 'check' | undefined {
+  const d = new Date(startOfDay(visitStart).getTime() + offset * DAY_MINUTES * 60_000)
+  const sunday = d.getDay() === 0
+  if (!isPublicHoliday(d)) return sunday ? p.sunday : undefined
+  if (!sunday) return p.publicHoliday
+  // 일요일과 겹친 공휴일. 일요일 값이 없으면 "공휴일(일요일 제외)" 처럼 평소 일요일이다.
+  return p.sunday === undefined ? undefined : (p.publicHoliday ?? p.sunday)
+}
+
 /**
  * 요일별 운영시간을 방문 당일 자정 기준의 절대 분 구간으로 펼친다.
  *
@@ -132,6 +143,7 @@ function buildOperIntervals(p: Parking, visitStart: Date): { intervals: Interval
     const dt = dayTypeForOffset(visitStart, offset)
     const range = p.hours[dt]
     const base = offset * DAY_MINUTES
+    if (specialDay(p, visitStart, offset) === 'closed') continue
 
     if (!range) {
       if (!operatesOn(p.operDay, dt)) continue
@@ -266,7 +278,15 @@ export function evaluate({ parking, visitStart, durationMin }: EvaluateInput): E
   const openMinutes = totalLength(openInVisit)
 
   const ruleSet = buildRuleIntervals(rules, visitStart)
+  // 일요일·공휴일 무료개방은 날짜에 붙는 값이라 규칙이 아니라 여기서 더한다.
+  const openDays = DAY_SPAN.filter((offset) => specialDay(parking, visitStart, offset) === 'free')
+  ruleSet.intervals = union([
+    ...ruleSet.intervals,
+    ...openDays.map((offset) => ({ start: offset * DAY_MINUTES, end: (offset + 1) * DAY_MINUTES })),
+  ])
   const freeByRules = intersectAll(ruleSet.intervals, visit)
+  const today = specialDay(parking, visitStart, 0)
+  const needsCheck = parking.needsCheck || today === 'check'
 
   /*
    * ── 면제시간(회차시간) ────────────────────────────────
@@ -303,7 +323,7 @@ export function evaluate({ parking, visitStart, durationMin }: EvaluateInput): E
   const isDeclaredFree = parking.chargeType === '무료'
   // 요금표의 0원 구간이 누구 몫인지 모르면 요금을 계산하지 않는다. 0원도 임의 금액도 아니다.
   const feeUnclear = targetedRules.some((r) => r.feeUnclear)
-  const priced = parking.needsCheck
+  const priced = needsCheck
     ? { cost: null, estimated: true }
     : isDeclaredFree
       ? { cost: 0, estimated: false }
@@ -320,10 +340,14 @@ export function evaluate({ parking, visitStart, durationMin }: EvaluateInput): E
   const coveredByRules = openMinutes > 0 && nonGraceInOpen >= openMinutes - 0.5
 
   // ── 상태 결정 ────────────────────────────────────────────────
-  if (parking.needsCheck) {
+  if (needsCheck) {
     status = 'unknown'
     headline = parking.tel ? '관리기관 확인 필요 — ' + parking.tel + ' 문의' : '관리기관 확인 필요'
-    reasons.push('요금을 받는 시간을 공식 안내에서 확인하지 못했습니다.')
+    reasons.push(
+      parking.needsCheck
+        ? '요금을 받는 시간을 공식 안내에서 확인하지 못했습니다.'
+        : '일요일·공휴일에 여는지와 요금을 공식 안내에서 확인하지 못했습니다.',
+    )
     reasons.push('무료라는 뜻이 아닙니다.')
   } else if (openMinutes === 0) {
     const range = parking.hours[dayType]
@@ -421,6 +445,7 @@ export function evaluate({ parking, visitStart, durationMin }: EvaluateInput): E
 
   // ── 근거 문구 ────────────────────────────────────────────────
   for (const r of ruleSet.used) reasons.push(r.label)
+  if (today === 'free' && !needsCheck) reasons.push(dayType === 'holiday' ? '일요일·공휴일 무료개방일입니다.' : '무료개방일입니다.')
   for (const r of graceRules) if (!reasons.includes(r.label)) reasons.push(r.label)
   if (oper.assumed) reasons.push('운영시간 정보가 없어 24시간 개방으로 가정했습니다.')
   if (openMinutes > 0 && openMinutes < duration) {
@@ -482,7 +507,7 @@ export function evaluate({ parking, visitStart, durationMin }: EvaluateInput): E
   return {
     status,
     badge:
-      restriction ?? (parking.needsCheck || (feeUnclear && status === 'unknown') ? '확인 필요' : pickBadge(status)),
+      restriction ?? (needsCheck || (feeUnclear && status === 'unknown') ? '확인 필요' : pickBadge(status)),
     headline,
     totalMinutes: duration,
     freeMinutes,

@@ -371,7 +371,9 @@
    "institutionNm": "서울특별시교육청",
    "phoneNumber": "02-2225-9800",
    "pzSource": "https://gdlib.sen.go.kr/gdlib/html.do?menu_idx=52",
-   "pzVerifiedOn": "2026-12-24"
+   "pzVerifiedOn": "2026-12-24",
+   "pzSunday": "check",
+   "pzPublicHoliday": "check"
   },
   {
    "prkplceNo": "PZ-SUP-LIB-GSLIB",
@@ -396,7 +398,9 @@
    "institutionNm": "서울특별시교육청",
    "phoneNumber": "02-3219-7000",
    "pzSource": "https://gslib.sen.go.kr/gslib/html.do?menu_idx=44",
-   "pzVerifiedOn": "2026-12-24"
+   "pzVerifiedOn": "2026-12-24",
+   "pzSunday": "check",
+   "pzPublicHoliday": "check"
   },
   {
    "prkplceNo": "PZ-SUP-LIB-GRLIB",
@@ -420,7 +424,9 @@
    "institutionNm": "서울특별시교육청",
    "phoneNumber": "02-6958-2811",
    "pzSource": "https://grlib.sen.go.kr/grlib/html.do?menu_idx=44",
-   "pzVerifiedOn": "2026-12-24"
+   "pzVerifiedOn": "2026-12-24",
+   "pzSunday": "check",
+   "pzPublicHoliday": "check"
   },
   {
    "prkplceNo": "PZ-SUP-LIB-NWLLC",
@@ -447,7 +453,8 @@
    "institutionNm": "서울특별시교육청",
    "phoneNumber": "02-6958-8969",
    "pzSource": "https://nwllc.sen.go.kr/nwllc/html.do?menu_idx=52",
-   "pzVerifiedOn": "2026-12-24"
+   "pzVerifiedOn": "2026-12-24",
+   "pzPublicHoliday": "free"
   },
   {
    "prkplceNo": "PZ-SUP-LIB-MPLLC",
@@ -472,7 +479,9 @@
    "institutionNm": "서울특별시교육청",
    "phoneNumber": "02-2137-0015",
    "pzSource": "https://mpllc.sen.go.kr/mpllc/html.do?menu_idx=52",
-   "pzVerifiedOn": "2026-12-24"
+   "pzVerifiedOn": "2026-12-24",
+   "pzSunday": "check",
+   "pzPublicHoliday": "check"
   },
   {
    "prkplceNo": "PZ-SUP-LIB-SPLIB",
@@ -499,7 +508,9 @@
    "institutionNm": "서울특별시교육청",
    "phoneNumber": "02-3434-3333",
    "pzSource": "https://splib.sen.go.kr/splib/html.do?menu_idx=44",
-   "pzVerifiedOn": "2026-12-24"
+   "pzVerifiedOn": "2026-12-24",
+   "pzSunday": "check",
+   "pzPublicHoliday": "free"
   },
   {
    "prkplceNo": "PZ-SUP-LIB-YDPLLC",
@@ -509,21 +520,25 @@
    "rdnmadr": "서울특별시 영등포구 버드나루로15길 10",
    "latitude": "37.52580934",
    "longitude": "126.9071819",
-   "operDay": "평일+토요일",
+   "operDay": "평일+토요일+공휴일",
    "weekdayOperOpenHhmm": "0800",
    "weekdayOperColseHhmm": "2200",
    "satOperOperOpenHhmm": "0800",
    "satOperCloseHhmm": "2200",
+   "holidayOperOpenHhmm": "0800",
+   "holidayCloseOpenHhmm": "2200",
    "parkingchrgeInfo": "유료",
    "basicTime": "5",
    "basicCharge": "150",
    "addUnitTime": "5",
    "addUnitCharge": "150",
-   "spcmnt": "학습관 이용 시 1시간 무료 / 공휴일 개방 안 함",
+   "spcmnt": "학습관 이용 시 1시간 무료 / 08:00~09:00 무료 / 18:00~22:00 무료 / 공휴일 개방 안 함",
    "institutionNm": "서울특별시교육청",
    "phoneNumber": "02-6712-7500",
    "pzSource": "https://ydpllc.sen.go.kr/ydpllc/html.do?menu_idx=52",
-   "pzVerifiedOn": "2026-12-24"
+   "pzVerifiedOn": "2026-12-24",
+   "pzSunday": "free",
+   "pzPublicHoliday": "closed"
   },
   {
    "prkplceNo": "PZ-SUP-LIB-JYRIVER",

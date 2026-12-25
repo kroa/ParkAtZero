@@ -31,8 +31,11 @@ export const ParkingCard = memo(function ParkingCard({ item, selected, onSelect,
   // 이미 무료인 곳에 '구매 시 무료' 를 또 붙이면 소음이다. 유료·조건부일 때만 띄운다.
   const perk = evaluation.status === 'free' ? null : summarizePerks(evaluation.targetedRules)
 
-  const costLabel =
-    evaluation.cost === null
+  // 문을 닫은 곳은 계산상 0원이지만 댈 수 없으므로 금액을 보여 주지 않는다.
+  const closed = evaluation.status === 'closed'
+  const costLabel = closed
+    ? '—'
+    : evaluation.cost === null
       ? '요금 미상'
       : evaluation.cost === 0
         ? '0원'
@@ -153,7 +156,7 @@ export const ParkingCard = memo(function ParkingCard({ item, selected, onSelect,
             data-testid="card-cost"
             className={cn(
               'tnum text-[15px] font-extrabold tracking-[-0.02em]',
-              evaluation.cost === 0 ? 'text-free-600 dark:text-free-400' : 'text-ink',
+              evaluation.cost === 0 && !closed ? 'text-free-600 dark:text-free-400' : 'text-ink',
             )}
           >
             {costLabel}

@@ -2517,3 +2517,53 @@ test.describe('무료 대상이 불분명한 요금표', () => {
     expect(out.무관.cost).toBe(0)
   })
 })
+
+test.describe('문 닫은 곳과 일요일·공휴일', () => {
+  test('문 닫은 곳은 0원으로 보이지 않고 요금순에서도 뒤로 간다', async ({ page }) => {
+    await gotoApp(page)
+    await widenRadius(page)
+    await setVisit(page, DATES.weekday, '22:30', 120)
+    await page.getByTestId('filter-sort').selectOption('cost')
+
+    const cards = page.getByTestId('parking-card')
+    await expect.poll(() => cards.last().getAttribute('data-status')).toBe('closed')
+    await expect(cards.first()).not.toHaveAttribute('data-status', 'closed')
+    await expect(cards.last().getByTestId('card-cost')).toHaveText('—')
+  })
+
+  test('일요일·공휴일 값은 확인한 것만 무료나 미개방으로 말한다', async ({ page }) => {
+    await gotoApp(page)
+    await expect.poll(() => page.evaluate(() => Boolean(window.__parkatzero))).toBe(true)
+
+    const out = await page.evaluate(() => {
+      const bridge = window.__parkatzero!
+      // 2026-09-20 일요일, 2026-09-25 추석(금)
+      const run = (extra: Record<string, string>) => {
+        const p = bridge.normalize(
+          {
+            prkplceNm: 'T', latitude: '37.5', longitude: '127.0', parkingchrgeInfo: '유료',
+            holidayOperOpenHhmm: '0800', holidayCloseOpenHhmm: '2200',
+            basicTime: '5', basicCharge: '100', addUnitTime: '5', addUnitCharge: '100', ...extra,
+          },
+          0,
+        )!
+        return ['2026-09-20T14:00:00+09:00', '2026-09-25T14:00:00+09:00'].map(
+          (iso) => (bridge.evaluate(p, iso, 60) as { status: string }).status,
+        )
+      }
+      return {
+        확인필요: run({ pzSunday: 'check', pzPublicHoliday: 'check' }),
+        송파: run({ pzSunday: 'check', pzPublicHoliday: 'free' }),
+        노원: run({ pzPublicHoliday: 'free' }),
+        영등포: run({ pzSunday: 'free', pzPublicHoliday: 'closed' }),
+      }
+    })
+
+    expect(out).toEqual({
+      확인필요: ['unknown', 'unknown'],
+      송파: ['unknown', 'free'],
+      노원: ['paid', 'free'],
+      영등포: ['free', 'closed'],
+    })
+  })
+})

@@ -77,6 +77,12 @@ export interface Parking {
   live?: boolean
   /** 요금·운영시간을 공식 안내로 확인하지 못해 무료로도 요금으로도 단정하지 않는 곳 */
   needsCheck?: boolean
+  /**
+   * 일요일·공휴일이 운영시간 칸(하나뿐)으로 표현되지 않는 곳.
+   * free = 무료개방, closed = 미개방, check = 공식 안내에 없어 확인 필요.
+   */
+  sunday?: 'free' | 'check'
+  publicHoliday?: 'free' | 'closed' | 'check'
   tel?: string
   /**
    * 이 레코드가 표준데이터가 아니라 보완표(data/supplements.json)에서 온 경우의 확인 출처.

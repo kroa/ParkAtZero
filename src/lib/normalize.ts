@@ -189,6 +189,8 @@ export function normalizeParking(row: Raw, index: number): Parking | null {
      */
     live: pick(row, FIELD.live) === true ? true : undefined,
     needsCheck: row.pzNeedsCheck === true ? true : undefined,
+    sunday: row.pzSunday as Parking['sunday'],
+    publicHoliday: row.pzPublicHoliday as Parking['publicHoliday'],
     chargeType,
     operDay: str(pick(row, FIELD.operDay)) || undefined,
     hours: { weekday, saturday, holiday },

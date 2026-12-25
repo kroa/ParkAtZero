@@ -140,8 +140,11 @@ export function sortResults(items: ResultItem[], sort: SortKey): ResultItem[] {
 
   if (sort === 'cost') {
     sorted.sort((a, b) => {
-      const ac = a.evaluation.cost ?? Number.MAX_SAFE_INTEGER
-      const bc = b.evaluation.cost ?? Number.MAX_SAFE_INTEGER
+      // 문을 닫은 곳의 0원은 '공짜'가 아니다. 요금 미상보다도 뒤로 보낸다.
+      const price = ({ evaluation: e }: ResultItem) =>
+        e.status === 'closed' ? Number.POSITIVE_INFINITY : (e.cost ?? Number.MAX_SAFE_INTEGER)
+      const ac = price(a)
+      const bc = price(b)
       if (ac !== bc) return ac - bc
       return a.distanceKm - b.distanceKm
     })
