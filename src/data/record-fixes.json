@@ -260,6 +260,14 @@
     "pzNeedsCheck": true,
     "phoneNumber": "064-760-3107"
    }
+  },
+  {
+   "prkplceNo": "104-2-000014",
+   "prkplceNm": "구의2동 복합청사 공영주차장",
+   "institutionNm": "서울특별시 광진구청",
+   "pzSource": "https://www.gwangjinlib.seoul.kr/mobile/contents/childeng/libraryGuide.do",
+   "pzVerifiedOn": "2026-12-24",
+   "addNote": "도서관 이용 시 1시간 무료(광진어린이영어도서관 방문자, 2026-12-24 확인)"
   }
  ]
 }

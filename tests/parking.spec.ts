@@ -720,7 +720,7 @@ test.describe('시간 판별 로직', () => {
     await expect.poll(() => page.evaluate(() => Boolean(window.__parkatzero))).toBe(true)
 
     const cases = [
-      { id: 'PZ-SEO-002', iso: '2026-09-15T14:00:00', dur: 120, status: 'free', cost: 0, why: '무료 주차장' },
+      { id: 'PZ-SEO-002', iso: '2026-09-15T14:00:00', dur: 60, status: 'paid', cost: 1800, why: '도서관 이용 조건 혜택은 0원이 아니다' },
       { id: 'PZ-SEO-004', iso: '2026-09-15T14:00:00', dur: 120, status: 'paid', cost: 3600, why: '평일 낮' },
       { id: 'PZ-SEO-004', iso: '2026-09-15T20:00:00', dur: 120, status: 'free', cost: 0, why: '19시 이후 무료' },
       { id: 'PZ-SEO-004', iso: '2026-09-25T14:00:00', dur: 120, status: 'free', cost: 0, why: '공휴일 무료' },
