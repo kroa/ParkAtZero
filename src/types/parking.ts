@@ -126,7 +126,8 @@ export type FreeRule =
    */
   | { kind: 'weekdays'; days: number[]; label: string }
   /** 특정 대상만 무료(경차/장애인/저공해 등) — 모두에게 적용되지 않음 */
-  | { kind: 'targeted'; target: string; label: string }
+  /* feeUnclear: 요금표의 '기본 N분 0원'이 이 대상만의 몫일 수 있어 무료로도 요금으로도 단정하지 않는다. */
+  | { kind: 'targeted'; target: string; label: string; feeUnclear?: boolean }
 
 export interface FreeSegment {
   /** 방문 구간 시작으로부터의 오프셋(분) */

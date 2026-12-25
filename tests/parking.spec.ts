@@ -2483,3 +2483,37 @@ test.describe('공식 확인 보정', () => {
     for (const r of out) expect(r).toEqual({ status: 'unknown', cost: null })
   })
 })
+
+test.describe('무료 대상이 불분명한 요금표', () => {
+  test('안내문이 대상에게만 무료라 적은 0원 구간은 무료도 요금도 단정하지 않는다', async ({ page }) => {
+    await gotoApp(page)
+    await expect.poll(() => page.evaluate(() => Boolean(window.__parkatzero))).toBe(true)
+
+    const out = await page.evaluate(() => {
+      const bridge = window.__parkatzero!
+      const run = (spcmnt: string, mins: number) => {
+        const p = bridge.normalize(
+          {
+            prkplceNm: 'T', latitude: '37.6', longitude: '127.4', parkingchrgeInfo: '유료', spcmnt,
+            basicTime: '60', basicCharge: '0', addUnitTime: '10', addUnitCharge: '500',
+          },
+          0,
+        )!
+        const e = bridge.evaluate(p, '2026-09-15T14:00:00+09:00', mins) as { status: string; cost: number | null }
+        return { status: e.status, cost: e.cost }
+      }
+      const target = '2시간 무료(장애인+국가유공자)'
+      return {
+        한시간: run(target, 60),
+        세시간: run(target, 180),
+        누구나: run('최초 1시간 무료 / ' + target, 60),
+        무관: run('장애인 50% 감면', 60),
+      }
+    })
+
+    expect(out.한시간).toEqual({ status: 'unknown', cost: null })
+    expect(out.세시간).toEqual({ status: 'unknown', cost: null })
+    expect(out.누구나.cost).toBe(0)
+    expect(out.무관.cost).toBe(0)
+  })
+})

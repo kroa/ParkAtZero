@@ -101,7 +101,9 @@ const BARRIER_HINT = /차단기|차단봉|게이트|폐쇄|통제|출입\s*금�
 function freeLabelOf(p: Parking): { label: string; always: boolean } {
   if (p.chargeType === '무료') return { label: '상시 무료', always: true }
   if (p.needsCheck) return { label: '', always: false }
-  const rules = extractFreeRules(p)
+  const all = extractFreeRules(p)
+  // 무료 대상이 불분명한 곳은 대상 안내를 '무료' 목록의 근거로 삼지 않는다.
+  const rules = all.some((r) => r.kind === 'targeted' && r.feeUnclear) ? all.filter((r) => r.kind !== 'targeted') : all
   if (rules.length > 0) {
     return { label: rules.map((r) => r.label).join(' · '), always: rules.some((r) => r.kind === 'always') }
   }

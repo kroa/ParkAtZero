@@ -86,7 +86,10 @@ export function describeFee(p: Parking): string {
   if (p.needsCheck) return '관리기관 확인 필요'
   const { basicTime, basicCharge, addTime, addCharge, dayTicket } = p.fee
   const parts: string[] = []
-  if (basicTime > 0) parts.push('기본 ' + formatDurationShort(basicTime) + ' ' + formatMoney(basicCharge))
+  if (basicTime > 0) {
+    const unclear = basicCharge === 0 && extractFreeRules(p).some((r) => r.kind === 'targeted' && r.feeUnclear)
+    parts.push('기본 ' + formatDurationShort(basicTime) + ' ' + formatMoney(basicCharge) + (unclear ? '(대상 확인 필요)' : ''))
+  }
   else if (basicCharge > 0) parts.push('기본 ' + formatMoney(basicCharge))
   if (addTime > 0) parts.push('추가 ' + formatDurationShort(addTime) + '당 ' + formatMoney(addCharge))
   if (dayTicket && dayTicket > 0) parts.push('일 최대 ' + formatMoney(dayTicket))
@@ -298,10 +301,14 @@ export function evaluate({ parking, visitStart, durationMin }: EvaluateInput): E
   const chargeable = Math.max(0, openMinutes - freeInOpen)
 
   const isDeclaredFree = parking.chargeType === '무료'
+  // 요금표의 0원 구간이 누구 몫인지 모르면 요금을 계산하지 않는다. 0원도 임의 금액도 아니다.
+  const feeUnclear = targetedRules.some((r) => r.feeUnclear)
   const priced = parking.needsCheck
     ? { cost: null, estimated: true }
     : isDeclaredFree
       ? { cost: 0, estimated: false }
+      : feeUnclear && chargeable > 0
+        ? { cost: null, estimated: true }
       : computeCost(parking.fee, chargeable)
 
   const reasons: string[] = []
@@ -362,6 +369,10 @@ export function evaluate({ parking, visitStart, durationMin }: EvaluateInput): E
        */
       headline = restriction + ' — 일반 차량은 이용할 수 없어요'
       reasons.push('시간 단위 주차를 받지 않는 곳입니다.')
+    } else if (feeUnclear) {
+      headline = parking.tel ? '무료 대상 확인 필요 — ' + parking.tel + ' 문의' : '무료 대상 관리기관 확인 필요'
+      reasons.push('요금표에는 처음 일정 시간이 0원이지만, 안내문은 감면 대상에게만 무료라고 적고 있습니다.')
+      reasons.push('누구에게나 적용되는지 관리기관(' + (parking.managedBy ?? '운영기관') + ') 확인이 필요합니다.')
     } else {
       headline = parking.tel ? '요금 미공개 — ' + parking.tel + ' 문의' : '요금이 공개되지 않은 유료 주차장'
       reasons.push('유료 주차장이지만 공공데이터에 금액이 비어 있어 계산할 수 없습니다.')
@@ -470,7 +481,8 @@ export function evaluate({ parking, visitStart, durationMin }: EvaluateInput): E
 
   return {
     status,
-    badge: restriction ?? (parking.needsCheck ? '확인 필요' : pickBadge(status)),
+    badge:
+      restriction ?? (parking.needsCheck || (feeUnclear && status === 'unknown') ? '확인 필요' : pickBadge(status)),
     headline,
     totalMinutes: duration,
     freeMinutes,

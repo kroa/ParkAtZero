@@ -414,14 +414,16 @@ export function extractFreeRules(p: Parking): FreeRule[] {
   const { basicTime, basicCharge, addCharge } = p.fee
   // 유료로 등록됐는데 금액이 비어 있는 것을 '요금 0원'으로 승격하면 안 된다.
   // 지자체가 금액을 입력하지 않은 것일 뿐이며, freeCalc 가 '정보 부족'으로 처리한다.
+  let feeGrace: FreeRule | null = null
   if (basicCharge === 0 && basicTime > 0 && addCharge > 0) {
     // 요금표 자체가 '최초 N분 0원' 구조인 경우. 요금 계산에서 이미 반영되므로
     // freeCalc 는 이 규칙을 표시용으로만 쓴다(중복 차감 방지).
-    rules.push({
+    feeGrace = {
       kind: 'grace',
       minutes: basicTime,
       label: '최초 ' + formatDurationShort(basicTime) + ' 무료',
-    })
+    }
+    rules.push(feeGrace)
   }
 
   let text = (p.note ?? '').replace(/\s+/g, ' ')
@@ -657,6 +659,20 @@ export function extractFreeRules(p: Parking): FreeRule[] {
     }
   }
 
+
+  /*
+   * 요금표는 '기본 N분 0원'인데 안내문은 그 무료를 감면 대상에게만 적은 곳이 있다
+   * ("2시간 무료(장애인+국가유공자…)"). 누구에게나 0원인지 알 수 없으므로 요금표의
+   * 무료를 내세우지 않고 확인이 필요하다고 표시한다. 누구나 받는 무료가 함께 적혀 있으면 그대로 둔다.
+   */
+  const everyone = rules.some((r) => r !== feeGrace && (r.kind === 'grace' || r.kind === 'exempt' || r.kind === 'always'))
+  if (feeGrace && !everyone && rules.some((r) => r.kind === 'targeted' && r.target === '대상')) {
+    return dedupeRules(
+      rules
+        .filter((r) => r !== feeGrace)
+        .map((r) => (r.kind === 'targeted' && r.target === '대상' ? { ...r, feeUnclear: true } : r)),
+    )
+  }
 
   // 8) 별도 조건 없이 "무료" 만 적힌 경우 (예: "전면 무료 개방")
   if (rules.length === 0 && /(전면|전일|상시|24시간)\s*무료/.test(text)) {
