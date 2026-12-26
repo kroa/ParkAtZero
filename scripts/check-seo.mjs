@@ -9,12 +9,18 @@
  * 검색엔진이 <색인을 했는지> 는 여기서 알 수 없다. 그건 콘솔에서 봐야 한다.
  * 이 스크립트가 보는 것은 <색인할 수 있게 해 뒀는지> 다.
  *
+ * 업로드 직후에는 새 파일이 아직 퍼지지 않아 검사가 실패할 수 있다. 실패하면 간격을 두고
+ * 처음부터 다시 점검하며, 정해진 횟수 안에 통과하지 못하면 실패로 끝난다.
+ *
  * 사용: node scripts/check-seo.mjs [사이트주소]
+ *   SEO_ATTEMPTS(기본 5), SEO_RETRY_MS(기본 30000) 로 횟수와 간격을 바꾼다.
  */
 const SITE = (process.argv[2] || process.env.SITE_ORIGIN || 'https://parkatzero.pages.dev').replace(/\/$/, '')
 const BOT = 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'
 /** 개별 주소를 몇 개씩 동시에 확인할지. 너무 높이면 상대 서버에 부담이 된다. */
 const CONC = 12
+const ATTEMPTS = Math.max(1, Number(process.env.SEO_ATTEMPTS) || 5)
+const RETRY_MS = Number(process.env.SEO_RETRY_MS ?? 30_000)
 
 let failed = 0
 const ok = (cond, label, detail = '') => {
@@ -219,11 +225,25 @@ async function main() {
   )
 
   console.log('\n' + (failed === 0 ? '모두 정상' : '문제 ' + failed + '건'))
+}
+
+async function run() {
+  for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
+    failed = 0
+    try {
+      await main()
+    } catch (err) {
+      failed++
+      console.error('✗ 실패:', err.message)
+    }
+    if (failed === 0 || attempt === ATTEMPTS) break
+    console.log(
+      '\n' + Math.round(RETRY_MS / 1000) + '초 뒤 다시 점검합니다 (' + (attempt + 1) + '/' + ATTEMPTS + '회차)\n',
+    )
+    await new Promise((resolve) => setTimeout(resolve, RETRY_MS))
+  }
   console.log('색인 여부는 여기서 알 수 없습니다 — Search Console·서치어드바이저에서 확인하세요.')
   process.exitCode = failed === 0 ? 0 : 1
 }
 
-main().catch((err) => {
-  console.error('✗ 실패:', err.message)
-  process.exit(1)
-})
+run()
