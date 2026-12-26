@@ -2567,3 +2567,27 @@ test.describe('문 닫은 곳과 일요일·공휴일', () => {
     })
   })
 })
+
+test.describe('서귀포 공영주차장 요금 단위', () => {
+  test('회차 30분 이내는 0원, 넘기면 처음부터 45분 1,000원이고 1일 상한을 넘지 않는다', async ({ page }) => {
+    await gotoApp(page)
+    await expect.poll(() => page.evaluate(() => Boolean(window.__parkatzero))).toBe(true)
+
+    const out = await page.evaluate(() => {
+      const bridge = window.__parkatzero!
+      const p = bridge.normalize(
+        {
+          prkplceNm: 'T', latitude: '33.25', longitude: '126.56', parkingchrgeInfo: '유료',
+          spcmnt: '면제시간 30분', basicTime: '45', basicCharge: '1000', addUnitTime: '15', addUnitCharge: '500',
+          dayCmmtkt: '8000',
+        },
+        0,
+      )!
+      return [30, 31, 45, 46, 60, 600].map(
+        (d) => (bridge.evaluate(p, '2026-09-16T10:00:00+09:00', d) as { cost: number | null }).cost,
+      )
+    })
+
+    expect(out).toEqual([0, 1000, 1000, 1500, 1500, 8000])
+  })
+})

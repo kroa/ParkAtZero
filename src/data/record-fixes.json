@@ -2,7 +2,8 @@
  "_comment": [
   "이미 있는 레코드를 관리기관 공식 안내에 맞게 고치는 보정표. scripts/split-snapshot.mjs 가 보완 파일을 합친 뒤에 적용한다.",
   "관리번호는 전국에서 겹치므로 관리번호·주차장명·기관명이 모두 같아야 적용한다. 모든 행에 pzSource 와 pzVerifiedOn 을 남긴다.",
-  "removeNote 는 특기사항에서 지울 틀린 문구, addNote 는 덧붙일 문구, set 은 덮어쓸 칸이다."
+  "removeNote 는 특기사항에서 지울 틀린 문구, addNote 는 덧붙일 문구, set 은 덮어쓸 칸이다.",
+  "feeSource 는 요금 칸을 고친 근거다. 서귀포 주차포털 요금안내 화면(회차 30분 이내 면제, 45분까지 기본요금, 이후 15분당, 1일 최대)과 같은 포털 /api/parking/realtime/list 의 주차장별 값이 일치할 때만 적는다."
  ],
  "rows": [
   {
@@ -11,7 +12,13 @@
    "institutionNm": "제주특별자치도 서귀포시 교통행정과",
    "pzSource": "https://parking.seogwipo.go.kr/parking/search",
    "pzVerifiedOn": "2026-12-25",
-   "addNote": "토요일+공휴일 무료개방"
+   "addNote": "토요일+공휴일 무료개방 / 면제시간 30분",
+   "feeSource": "https://parking.seogwipo.go.kr/parking/fee/info",
+   "feeVerifiedOn": "2026-12-27",
+   "set": {
+    "basicTime": "45",
+    "dayCmmtkt": "10000"
+   }
   },
   {
    "prkplceNo": "406-2-000005",
@@ -19,7 +26,13 @@
    "institutionNm": "제주특별자치도 서귀포시 교통행정과",
    "pzSource": "https://parking.seogwipo.go.kr/parking/search",
    "pzVerifiedOn": "2026-12-25",
-   "addNote": "토요일+공휴일 무료개방"
+   "addNote": "토요일+공휴일 무료개방 / 면제시간 30분",
+   "feeSource": "https://parking.seogwipo.go.kr/parking/fee/info",
+   "feeVerifiedOn": "2026-12-27",
+   "set": {
+    "basicTime": "45",
+    "dayCmmtkt": "10000"
+   }
   },
   {
    "prkplceNo": "406-2-000006",
@@ -27,7 +40,13 @@
    "institutionNm": "제주특별자치도 서귀포시 교통행정과",
    "pzSource": "https://parking.seogwipo.go.kr/parking/search",
    "pzVerifiedOn": "2026-12-25",
-   "addNote": "토요일+공휴일 무료개방"
+   "addNote": "토요일+공휴일 무료개방 / 면제시간 30분",
+   "feeSource": "https://parking.seogwipo.go.kr/parking/fee/info",
+   "feeVerifiedOn": "2026-12-27",
+   "set": {
+    "basicTime": "45",
+    "dayCmmtkt": "10000"
+   }
   },
   {
    "prkplceNo": "406-2-000016",
@@ -35,7 +54,13 @@
    "institutionNm": "제주특별자치도 서귀포시 교통행정과",
    "pzSource": "https://parking.seogwipo.go.kr/parking/search",
    "pzVerifiedOn": "2026-12-25",
-   "addNote": "토요일+공휴일 무료개방"
+   "addNote": "토요일+공휴일 무료개방 / 면제시간 30분",
+   "feeSource": "https://parking.seogwipo.go.kr/parking/fee/info",
+   "feeVerifiedOn": "2026-12-27",
+   "set": {
+    "basicTime": "45",
+    "dayCmmtkt": "8000"
+   }
   },
   {
    "prkplceNo": "406-2-000020",
@@ -43,7 +68,13 @@
    "institutionNm": "제주특별자치도 서귀포시 교통행정과",
    "pzSource": "https://parking.seogwipo.go.kr/parking/search",
    "pzVerifiedOn": "2026-12-25",
-   "addNote": "토요일+공휴일 무료개방"
+   "addNote": "토요일+공휴일 무료개방 / 면제시간 30분",
+   "feeSource": "https://parking.seogwipo.go.kr/parking/fee/info",
+   "feeVerifiedOn": "2026-12-27",
+   "set": {
+    "basicTime": "45",
+    "dayCmmtkt": "8000"
+   }
   },
   {
    "prkplceNo": "406-2-000025",
@@ -51,7 +82,13 @@
    "institutionNm": "제주특별자치도 서귀포시 교통행정과",
    "pzSource": "https://parking.seogwipo.go.kr/parking/search",
    "pzVerifiedOn": "2026-12-25",
-   "addNote": "토요일+공휴일 무료개방"
+   "addNote": "토요일+공휴일 무료개방 / 면제시간 30분",
+   "feeSource": "https://parking.seogwipo.go.kr/parking/fee/info",
+   "feeVerifiedOn": "2026-12-27",
+   "set": {
+    "basicTime": "45",
+    "dayCmmtkt": "10000"
+   }
   },
   {
    "prkplceNo": "406-2-000035",
@@ -59,7 +96,13 @@
    "institutionNm": "제주특별자치도 서귀포시 교통행정과+하효마을회",
    "pzSource": "https://parking.seogwipo.go.kr/parking/search",
    "pzVerifiedOn": "2026-12-25",
-   "addNote": "토요일+공휴일 무료개방"
+   "addNote": "토요일+공휴일 무료개방 / 면제시간 30분",
+   "feeSource": "https://parking.seogwipo.go.kr/parking/fee/info",
+   "feeVerifiedOn": "2026-12-27",
+   "set": {
+    "basicTime": "45",
+    "dayCmmtkt": "10000"
+   }
   },
   {
    "prkplceNo": "406-2-000037",
@@ -67,7 +110,13 @@
    "institutionNm": "제주특별자치도 서귀포시 교통행정과",
    "pzSource": "https://parking.seogwipo.go.kr/parking/search",
    "pzVerifiedOn": "2026-12-25",
-   "addNote": "토요일+공휴일 무료개방"
+   "addNote": "토요일+공휴일 무료개방 / 면제시간 30분",
+   "feeSource": "https://parking.seogwipo.go.kr/parking/fee/info",
+   "feeVerifiedOn": "2026-12-27",
+   "set": {
+    "basicTime": "45",
+    "dayCmmtkt": "10000"
+   }
   },
   {
    "prkplceNo": "406-2-000040",
@@ -75,7 +124,13 @@
    "institutionNm": "제주특별자치도 서귀포시 교통행정과",
    "pzSource": "https://parking.seogwipo.go.kr/parking/search",
    "pzVerifiedOn": "2026-12-25",
-   "addNote": "토요일+공휴일 무료개방"
+   "addNote": "토요일+공휴일 무료개방 / 면제시간 30분",
+   "feeSource": "https://parking.seogwipo.go.kr/parking/fee/info",
+   "feeVerifiedOn": "2026-12-27",
+   "set": {
+    "basicTime": "45",
+    "dayCmmtkt": "8000"
+   }
   },
   {
    "prkplceNo": "406-2-000043",
@@ -83,7 +138,13 @@
    "institutionNm": "제주특별자치도 서귀포시 교통행정과",
    "pzSource": "https://parking.seogwipo.go.kr/parking/search",
    "pzVerifiedOn": "2026-12-25",
-   "addNote": "토요일+공휴일 무료개방"
+   "addNote": "토요일+공휴일 무료개방 / 면제시간 30분",
+   "feeSource": "https://parking.seogwipo.go.kr/parking/fee/info",
+   "feeVerifiedOn": "2026-12-27",
+   "set": {
+    "basicTime": "45",
+    "dayCmmtkt": "8000"
+   }
   },
   {
    "prkplceNo": "406-2-000045",
@@ -91,7 +152,13 @@
    "institutionNm": "제주특별자치도 서귀포시 교통행정과",
    "pzSource": "https://parking.seogwipo.go.kr/parking/search",
    "pzVerifiedOn": "2026-12-25",
-   "addNote": "토요일+공휴일 무료개방"
+   "addNote": "토요일+공휴일 무료개방 / 면제시간 30분",
+   "feeSource": "https://parking.seogwipo.go.kr/parking/fee/info",
+   "feeVerifiedOn": "2026-12-27",
+   "set": {
+    "basicTime": "45",
+    "dayCmmtkt": "10000"
+   }
   },
   {
    "prkplceNo": "406-2-000052",
@@ -99,7 +166,13 @@
    "institutionNm": "제주특별자치도 서귀포시 교통행정과",
    "pzSource": "https://parking.seogwipo.go.kr/parking/search",
    "pzVerifiedOn": "2026-12-25",
-   "addNote": "토요일+공휴일 무료개방"
+   "addNote": "토요일+공휴일 무료개방 / 면제시간 30분",
+   "feeSource": "https://parking.seogwipo.go.kr/parking/fee/info",
+   "feeVerifiedOn": "2026-12-27",
+   "set": {
+    "basicTime": "45",
+    "dayCmmtkt": "10000"
+   }
   },
   {
    "prkplceNo": "406-2-000053",
@@ -107,7 +180,13 @@
    "institutionNm": "표선면행정복지센터",
    "pzSource": "https://parking.seogwipo.go.kr/parking/search",
    "pzVerifiedOn": "2026-12-25",
-   "addNote": "토요일+공휴일 무료개방"
+   "addNote": "토요일+공휴일 무료개방 / 면제시간 30분",
+   "feeSource": "https://parking.seogwipo.go.kr/parking/fee/info",
+   "feeVerifiedOn": "2026-12-27",
+   "set": {
+    "basicTime": "45",
+    "dayCmmtkt": "8000"
+   }
   },
   {
    "prkplceNo": "406-2-000054",
@@ -115,7 +194,13 @@
    "institutionNm": "제주특별자치도 서귀포시 교통행정과",
    "pzSource": "https://parking.seogwipo.go.kr/parking/search",
    "pzVerifiedOn": "2026-12-25",
-   "addNote": "토요일+공휴일 무료개방"
+   "addNote": "토요일+공휴일 무료개방 / 면제시간 30분",
+   "feeSource": "https://parking.seogwipo.go.kr/parking/fee/info",
+   "feeVerifiedOn": "2026-12-27",
+   "set": {
+    "basicTime": "45",
+    "dayCmmtkt": "10000"
+   }
   },
   {
    "prkplceNo": "406-2-000056",
@@ -123,7 +208,13 @@
    "institutionNm": "제주특별자치도 서귀포시 교통행정과",
    "pzSource": "https://parking.seogwipo.go.kr/parking/search",
    "pzVerifiedOn": "2026-12-25",
-   "addNote": "토요일+공휴일 무료개방"
+   "addNote": "토요일+공휴일 무료개방 / 면제시간 30분",
+   "feeSource": "https://parking.seogwipo.go.kr/parking/fee/info",
+   "feeVerifiedOn": "2026-12-27",
+   "set": {
+    "basicTime": "45",
+    "dayCmmtkt": "10000"
+   }
   },
   {
    "prkplceNo": "406-2-000058",
@@ -131,7 +222,13 @@
    "institutionNm": "제주특별자치도 서귀포시 교통행정과",
    "pzSource": "https://parking.seogwipo.go.kr/parking/search",
    "pzVerifiedOn": "2026-12-25",
-   "addNote": "토요일+공휴일 무료개방"
+   "addNote": "토요일+공휴일 무료개방 / 면제시간 30분",
+   "feeSource": "https://parking.seogwipo.go.kr/parking/fee/info",
+   "feeVerifiedOn": "2026-12-27",
+   "set": {
+    "basicTime": "45",
+    "dayCmmtkt": "10000"
+   }
   },
   {
    "prkplceNo": "406-2-000063",
@@ -139,7 +236,13 @@
    "institutionNm": "제주특별자치도 서귀포시 교통행정과",
    "pzSource": "https://parking.seogwipo.go.kr/parking/search",
    "pzVerifiedOn": "2026-12-25",
-   "addNote": "토요일+공휴일 무료개방"
+   "addNote": "토요일+공휴일 무료개방 / 면제시간 30분",
+   "feeSource": "https://parking.seogwipo.go.kr/parking/fee/info",
+   "feeVerifiedOn": "2026-12-27",
+   "set": {
+    "basicTime": "45",
+    "dayCmmtkt": "10000"
+   }
   },
   {
    "prkplceNo": "406-2-000064",
@@ -147,7 +250,13 @@
    "institutionNm": "제주특별자치도 서귀포시 교통행정과",
    "pzSource": "https://parking.seogwipo.go.kr/parking/search",
    "pzVerifiedOn": "2026-12-25",
-   "addNote": "토요일+공휴일 무료개방"
+   "addNote": "토요일+공휴일 무료개방 / 면제시간 30분",
+   "feeSource": "https://parking.seogwipo.go.kr/parking/fee/info",
+   "feeVerifiedOn": "2026-12-27",
+   "set": {
+    "basicTime": "45",
+    "dayCmmtkt": "10000"
+   }
   },
   {
    "prkplceNo": "406-2-000082",
@@ -155,7 +264,13 @@
    "institutionNm": "제주특별자치도 서귀포시 교통행정과",
    "pzSource": "https://parking.seogwipo.go.kr/parking/search",
    "pzVerifiedOn": "2026-12-25",
-   "addNote": "토요일+공휴일 무료개방"
+   "addNote": "토요일+공휴일 무료개방 / 면제시간 30분",
+   "feeSource": "https://parking.seogwipo.go.kr/parking/fee/info",
+   "feeVerifiedOn": "2026-12-27",
+   "set": {
+    "basicTime": "45",
+    "dayCmmtkt": "10000"
+   }
   },
   {
    "prkplceNo": "406-2-000085",
@@ -163,7 +278,13 @@
    "institutionNm": "제주특별자치도 서귀포시 교통행정과",
    "pzSource": "https://parking.seogwipo.go.kr/parking/search",
    "pzVerifiedOn": "2026-12-25",
-   "addNote": "토요일+공휴일 무료개방"
+   "addNote": "토요일+공휴일 무료개방 / 면제시간 30분",
+   "feeSource": "https://parking.seogwipo.go.kr/parking/fee/info",
+   "feeVerifiedOn": "2026-12-27",
+   "set": {
+    "basicTime": "45",
+    "dayCmmtkt": "8000"
+   }
   },
   {
    "prkplceNo": "406-2-000090",
@@ -171,7 +292,13 @@
    "institutionNm": "제주특별자치도 서귀포시 교통행정과",
    "pzSource": "https://parking.seogwipo.go.kr/parking/search",
    "pzVerifiedOn": "2026-12-25",
-   "addNote": "토요일+공휴일 무료개방"
+   "addNote": "토요일+공휴일 무료개방 / 면제시간 30분",
+   "feeSource": "https://parking.seogwipo.go.kr/parking/fee/info",
+   "feeVerifiedOn": "2026-12-27",
+   "set": {
+    "basicTime": "45",
+    "dayCmmtkt": "8000"
+   }
   },
   {
    "prkplceNo": "406-2-000102",
@@ -179,7 +306,13 @@
    "institutionNm": "제주특별자치도 서귀포시 교통행정과",
    "pzSource": "https://parking.seogwipo.go.kr/parking/search",
    "pzVerifiedOn": "2026-12-25",
-   "addNote": "토요일+공휴일 무료개방"
+   "addNote": "토요일+공휴일 무료개방 / 면제시간 30분",
+   "feeSource": "https://parking.seogwipo.go.kr/parking/fee/info",
+   "feeVerifiedOn": "2026-12-27",
+   "set": {
+    "basicTime": "45",
+    "dayCmmtkt": "8000"
+   }
   },
   {
    "prkplceNo": "406-2-000106",
@@ -187,7 +320,13 @@
    "institutionNm": "제주특별자치도 서귀포시 교통행정과",
    "pzSource": "https://parking.seogwipo.go.kr/parking/search",
    "pzVerifiedOn": "2026-12-25",
-   "addNote": "토요일+공휴일 무료개방"
+   "addNote": "토요일+공휴일 무료개방 / 면제시간 30분",
+   "feeSource": "https://parking.seogwipo.go.kr/parking/fee/info",
+   "feeVerifiedOn": "2026-12-27",
+   "set": {
+    "basicTime": "45",
+    "dayCmmtkt": "8000"
+   }
   },
   {
    "prkplceNo": "406-2-000107",
@@ -195,7 +334,13 @@
    "institutionNm": "제주특별자치도 서귀포시 교통행정과",
    "pzSource": "https://parking.seogwipo.go.kr/parking/search",
    "pzVerifiedOn": "2026-12-25",
-   "addNote": "토요일+공휴일 무료개방"
+   "addNote": "토요일+공휴일 무료개방 / 면제시간 30분",
+   "feeSource": "https://parking.seogwipo.go.kr/parking/fee/info",
+   "feeVerifiedOn": "2026-12-27",
+   "set": {
+    "basicTime": "45",
+    "dayCmmtkt": "10000"
+   }
   },
   {
    "prkplceNo": "406-2-000108",
@@ -203,7 +348,13 @@
    "institutionNm": "제주특별자치도 서귀포시 교통행정과",
    "pzSource": "https://parking.seogwipo.go.kr/parking/search",
    "pzVerifiedOn": "2026-12-25",
-   "addNote": "토요일+공휴일 무료개방"
+   "addNote": "토요일+공휴일 무료개방 / 면제시간 30분",
+   "feeSource": "https://parking.seogwipo.go.kr/parking/fee/info",
+   "feeVerifiedOn": "2026-12-27",
+   "set": {
+    "basicTime": "45",
+    "dayCmmtkt": "10000"
+   }
   },
   {
    "prkplceNo": "406-2-000111",
@@ -211,7 +362,13 @@
    "institutionNm": "제주특별자치도 서귀포시 교통행정과",
    "pzSource": "https://parking.seogwipo.go.kr/parking/search",
    "pzVerifiedOn": "2026-12-25",
-   "addNote": "토요일+공휴일 무료개방"
+   "addNote": "토요일+공휴일 무료개방 / 면제시간 30분",
+   "feeSource": "https://parking.seogwipo.go.kr/parking/fee/info",
+   "feeVerifiedOn": "2026-12-27",
+   "set": {
+    "basicTime": "45",
+    "dayCmmtkt": "10000"
+   }
   },
   {
    "prkplceNo": "406-2-000042",
@@ -220,10 +377,13 @@
    "pzSource": "https://parking.seogwipo.go.kr/parking/search",
    "pzVerifiedOn": "2026-12-25",
    "removeNote": "유료운영시간(평일 09:00 ~ 18:00) 이외는 무료",
-   "addNote": "매일 09:00~20:00 유료(연중무휴)",
+   "addNote": "매일 09:00~20:00 유료(연중무휴) / 면제시간 30분",
    "set": {
-    "dayCmmtkt": "10000"
-   }
+    "dayCmmtkt": "10000",
+    "basicTime": "45"
+   },
+   "feeSource": "https://parking.seogwipo.go.kr/parking/fee/info",
+   "feeVerifiedOn": "2026-12-27"
   },
   {
    "prkplceNo": "406-2-000014",
@@ -232,10 +392,13 @@
    "pzSource": "https://parking.seogwipo.go.kr/parking/search",
    "pzVerifiedOn": "2026-12-25",
    "removeNote": "유료운영시간(평일 09:00 ~ 18:00) 이외는 무료",
-   "addNote": "24시간 유료(연중무휴)",
+   "addNote": "24시간 유료(연중무휴) / 면제시간 30분",
    "set": {
-    "dayCmmtkt": "10000"
-   }
+    "dayCmmtkt": "10000",
+    "basicTime": "45"
+   },
+   "feeSource": "https://parking.seogwipo.go.kr/parking/fee/info",
+   "feeVerifiedOn": "2026-12-27"
   },
   {
    "prkplceNo": "406-2-000047",
