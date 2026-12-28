@@ -566,6 +566,33 @@
    "phoneNumber": "02-456-0048",
    "pzSource": "https://www.gwangjinlib.seoul.kr/mobile/contents/jyriver/libraryGuide.do",
    "pzVerifiedOn": "2026-12-24"
+  },
+  {
+   "prkplceNo": "PZ-SUP-LIB-CHILDLIB",
+   "prkplceNm": "서울특별시교육청 어린이도서관 주차장",
+   "prkplceSe": "공영",
+   "prkplceType": "부설",
+   "rdnmadr": "서울특별시 종로구 사직로9길 7",
+   "latitude": "37.57607257",
+   "longitude": "126.9683689",
+   "operDay": "평일+토요일+공휴일",
+   "weekdayOperOpenHhmm": "0900",
+   "weekdayOperColseHhmm": "1800",
+   "satOperOperOpenHhmm": "0900",
+   "satOperCloseHhmm": "1700",
+   "holidayOperOpenHhmm": "0900",
+   "holidayCloseOpenHhmm": "1700",
+   "parkingchrgeInfo": "유료",
+   "basicTime": "5",
+   "basicCharge": "250",
+   "addUnitTime": "5",
+   "addUnitCharge": "250",
+   "spcmnt": "도서관 이용 시 1시간 무료(이후 5분당 250원) / 도서관 이용자가 아니면 즉시 출차 / 카드 결제만 가능 / 휴관일·공휴일 개방 여부 확인 필요",
+   "institutionNm": "서울특별시교육청",
+   "phoneNumber": "02-731-2384",
+   "pzSource": "https://childlib.sen.go.kr/childlib/html.do?menu_idx=52",
+   "pzVerifiedOn": "2026-12-29",
+   "pzPublicHoliday": "check"
   }
  ]
 }

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { readFileSync } from 'node:fs'
 import { DATES, blockExternal, cardByName, gotoApp, setVisit, widenRadius } from './helpers'
 
 /* ═══════════════════════════════════════════════════════════════
@@ -445,20 +446,17 @@ test.describe('지도 마커 정리', () => {
     // 밤에는 운영 종료가 늘어 점 대상이 많아진다.
     await setVisit(page, DATES.weekday, '23:00', 120)
 
-    const shape = await page.getByTestId('map-marker').evaluateAll((els) => {
-      let dot = 0
-      let pill = 0
-      for (const el of els) {
-        if (el.querySelector('.pz-marker-dot')) dot++
-        else pill++
-      }
-      return { total: els.length, dot, pill }
-    })
+    // 마커는 목록보다 늦게 그려진다. 바로 세면 느린 환경에서 0개가 잡히므로 다시 센다.
+    const countMarkers = () =>
+      page.getByTestId('map-marker').evaluateAll((els) => {
+        const dot = els.filter((el) => el.querySelector('.pz-marker-dot')).length
+        return { dot, pill: els.length - dot }
+      })
 
     // 점 대상이 있는 시간대이므로 점이 하나라도 그려져야 한다.
-    expect(shape.dot).toBeGreaterThan(0)
+    await expect.poll(async () => (await countMarkers()).dot, { timeout: 15_000 }).toBeGreaterThan(0)
     // 라벨도 함께 남아 있어야 한다 — 점이 전부를 밀어내도 곤란하다.
-    expect(shape.pill).toBeGreaterThan(0)
+    await expect.poll(async () => (await countMarkers()).pill).toBeGreaterThan(0)
   })
 
   test('요금 미공개·운영 종료는 라벨 없이 점으로 찍는다', async ({ page }) => {
@@ -2589,5 +2587,32 @@ test.describe('서귀포 공영주차장 요금 단위', () => {
     })
 
     expect(out).toEqual([0, 1000, 1000, 1500, 1500, 8000])
+  })
+})
+
+test.describe('어린이도서관', () => {
+  test('이용자 1시간 무료는 0원으로 계산하지 않고 조건으로만 알린다', async ({ page }) => {
+    await gotoApp(page)
+    await expect.poll(() => page.evaluate(() => Boolean(window.__parkatzero))).toBe(true)
+
+    const { rows } = JSON.parse(readFileSync('src/data/supplements.json', 'utf-8')) as {
+      rows: Array<Record<string, string>>
+    }
+    const row = rows.find((r) => r.prkplceNo === 'PZ-SUP-LIB-CHILDLIB')!
+    const out = await page.evaluate((raw) => {
+      const bridge = window.__parkatzero!
+      const p = bridge.normalize(raw, 0)!
+      // 평일 낮, 일요일, 공휴일(신정)
+      return ['2026-12-29T10:00:00+09:00', '2027-01-03T10:00:00+09:00', '2027-01-01T10:00:00+09:00'].map((iso) => {
+        const e = bridge.evaluate(p, iso, 60) as { status: string; cost: number | null }
+        return [e.status, e.cost]
+      })
+    }, row)
+
+    expect(out).toEqual([
+      ['paid', 3000],
+      ['paid', 3000],
+      ['unknown', null],
+    ])
   })
 })
